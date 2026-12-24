@@ -67,6 +67,9 @@ export function trackEvent(event: string, properties: AnalyticsPayload = {}) {
 }
 
 export function getRouteAnalyticsProperties(route: PageRoute): AnalyticsPayload {
+  if (route.kind === 'guide') {
+    return { route_kind: route.kind, book_id: route.bookId, guide: route.guide }
+  }
   if (route.kind === 'catalog') {
     return {
       route_kind: route.kind,
@@ -144,7 +147,10 @@ function handleDocumentClick(event: MouseEvent) {
     return
   }
 
-  const isSeoLink = Boolean(link.closest('.seo-document'))
+  // Guide controls record a validated entry ID via guide_entry_selected.
+  if (link.closest('.atlas-document') && link.getAttribute('href')?.startsWith('#')) return
+
+  const isSeoLink = Boolean(link.closest('.seo-document, .atlas-document'))
   const isOutbound = link.hostname !== window.location.hostname
   const analyticsEvent = link.dataset.analyticsEvent
 

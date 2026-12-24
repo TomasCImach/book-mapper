@@ -3,11 +3,11 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 export const DEFAULT_SITE_URL = 'https://www.mappedfiction.com'
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
 const defaultDistDir = path.join(rootDir, 'dist')
 const defaultBookDir = path.join(rootDir, 'src', 'data', 'books')
+const guides = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/guidePaths.json'), 'utf8'))
 const defaultLastmod = new Date().toISOString().slice(0, 10)
 
 export const bookFiles = [
@@ -32,6 +32,7 @@ export const bookFiles = [
   'genesis-jacob.json',
   'genesis-joseph.json',
   'exodus-to-promised-land.json',
+  'harry-potter-and-the-philosophers-stone.json',
 ]
 
 export function normalizeSiteUrl(siteUrl = process.env.SITE_URL ?? DEFAULT_SITE_URL) {
@@ -97,6 +98,10 @@ export function getSitemapRoutes(books = readBooks()) {
     '/titles/',
     '/authors/',
     '/locations/',
+    guides.trending,
+    ...[guides.express, guides.filming].filter((guide) =>
+      books.some((book) => guide.startsWith(bookPath(book))),
+    ),
     ...bookRoutes,
     ...authorRoutes,
     ...locationRoutes,
@@ -125,6 +130,7 @@ export function isTitleRoute(route) {
 }
 
 export function routePriority(route) {
+  if (route === guides.trending) return '0.9'
   if (route === '/' || route === '/titles/') {
     return '1.0'
   }

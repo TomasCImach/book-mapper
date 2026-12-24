@@ -47,10 +47,10 @@ function rectsIntersect(a: DOMRect, b: DOMRect) {
   return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom
 }
 
-function getLocalMapPadding(container: HTMLElement): PaddingOptions {
+function getLocalMapPadding(container: HTMLElement): Required<PaddingOptions> {
   const containerRect = container.getBoundingClientRect()
   const isMobile = containerRect.width <= 560
-  const padding: PaddingOptions = {
+  const padding: Required<PaddingOptions> = {
     top: isMobile ? 72 : 46,
     right: isMobile ? 68 : 46,
     bottom: 46,
@@ -62,6 +62,7 @@ function getLocalMapPadding(container: HTMLElement): PaddingOptions {
   if (mapUiRect && rectsIntersect(containerRect, mapUiRect)) {
     const isLeftRail =
       mapUiRect.left <= containerRect.left + 48 &&
+      mapUiRect.width < containerRect.width * 0.6 &&
       mapUiRect.height > containerRect.height * 0.48
     const isBottomSheet =
       mapUiRect.bottom >= containerRect.bottom - 48 &&
@@ -69,28 +70,28 @@ function getLocalMapPadding(container: HTMLElement): PaddingOptions {
 
     if (isLeftRail) {
       padding.left = Math.max(
-        padding.left ?? 0,
+        padding.left,
         mapUiRect.right - containerRect.left + 72,
       )
     }
 
     if (isBottomSheet) {
       padding.bottom = Math.max(
-        padding.bottom ?? 0,
+        padding.bottom,
         containerRect.bottom - mapUiRect.top + 28,
       )
     }
   }
 
   if (contextPanelRect && rectsIntersect(containerRect, contextPanelRect)) {
-    padding.top = Math.max(
-      padding.top ?? 0,
-      contextPanelRect.bottom - containerRect.top + 24,
-    )
-    padding.right = Math.max(
-      padding.right ?? 0,
-      containerRect.right - contextPanelRect.left + 28,
-    )
+    const right = containerRect.right - contextPanelRect.left + 28
+    const top = contextPanelRect.bottom - containerRect.top + 24
+    // Keep one usable rectangle beside or below the floating panel.
+    if (containerRect.width - padding.left - right > 300) {
+      padding.right = Math.max(padding.right, right)
+    } else if (containerRect.height - padding.bottom - top > 130) {
+      padding.top = Math.max(padding.top, top)
+    }
   }
 
   return padding
@@ -245,8 +246,10 @@ function fitLocalMapToData(
   const samePoint = west === east && south === north
 
   if (samePoint) {
+    const padding = getLocalMapPadding(map.getContainer())
     map.easeTo({
-      center: data.center,
+      center: [west, south],
+      offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2],
       zoom: maxZoom,
       duration: immediate ? 0 : 500,
     })
@@ -432,6 +435,8 @@ export function LocalRouteMapScene() {
     })
 
     resizeObserver.observe(map.getContainer())
+    const controls = document.querySelector('.map-ui')
+    if (controls) resizeObserver.observe(controls)
 
     return () => resizeObserver.disconnect()
   }, [mapData])

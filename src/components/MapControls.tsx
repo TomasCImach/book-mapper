@@ -1,6 +1,9 @@
-import { Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react'
+import { ArrowUpRight, Pause, Play, RotateCcw, SkipBack, SkipForward, TrendingUp } from 'lucide-react'
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import type { ChapterLocationFact } from '../data/chapterLocationFacts'
+import { trending } from '../data/trending'
+import guidePaths from '../data/guidePaths.json'
+import { guidesForBook } from '../lib/guideRoutes'
 import {
   availableBooks,
   getBookModel,
@@ -67,6 +70,7 @@ export function MapControls() {
     visibleSegments.find((segment) => segment.id === selectedSegmentId) ??
     visibleSegments[visibleSegments.length - 1]
   const chapter = chapterByNumber[selectedChapter]
+  const guides = guidesForBook(book.id)
   const cumulativeDistance = getCumulativeDistanceKm(visibleSegments, waypointById)
   const currentDistance = currentSegments.reduce(
     (total, segment) => total + getSegmentDistanceKm(segment, waypointById),
@@ -237,11 +241,24 @@ export function MapControls() {
           </a>
         </div>
         <h1>{book.title}</h1>
+        {guides.length > 0 && (
+          <nav className="map-guide-links" aria-label="Reading guides">
+            {guides.map(({ href, label }) => (
+              <a href={href} key={href} data-analytics-event="guide_opened">
+                {label} <ArrowUpRight size={14} />
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       <section className="book-selector" aria-label="Title selection">
         <div className="book-selector-heading">
           <label htmlFor="book-select">Title</label>
+          <a className="map-trending" href={guidePaths.trending}
+            data-analytics-event="trending_opened" data-analytics-location="book_selector">
+            <TrendingUp size={15} /> Trending Now
+          </a>
           <a
             href="/titles/"
             data-analytics-event="navigation_link_clicked"
@@ -261,6 +278,15 @@ export function MapControls() {
             </option>
           ))}
         </select>
+        {window.location.pathname === '/' && (
+          <nav className="map-features" aria-label="Trending Now" data-analytics-location="home_trending">
+            {trending.features.map((feature) => (
+              <a key={feature.href} href={feature.href} data-analytics-event="trending_map_clicked">
+                {feature.title} <ArrowUpRight size={14} />
+              </a>
+            ))}
+          </nav>
+        )}
       </section>
 
       <section className="timeline-panel" aria-label="Chapter timeline">

@@ -1,6 +1,6 @@
 # Mapped Fiction Tracking Plan
 
-Last updated: 2026-06-09
+Last updated 2026-12-24
 
 ## Overview
 
@@ -32,7 +32,13 @@ In hosted environments, add `VITE_GTM_ID` as a production build environment vari
 | Event Name | Description | Key Properties | Trigger |
 | --- | --- | --- | --- |
 | `page_context_viewed` | Page loaded with route metadata. | `page_path`, `page_title`, `route_kind`, `book_id`, `chapter_number`, `location_id`, `author_slug`, `route_catalog` | Every page load |
-| `map_viewed` | Interactive 3D map mounted. | `route_kind`, `book_id`, `chapter_number`, `has_deep_link` | Map-capable page load |
+| `map_viewed` | An interactive map opened. | `route_kind`, `book_id`, `chapter_number` or `guide` and `entry_id`, `has_deep_link` | Once per map page |
+| `trending_opened` | Visitor follows a link to Trending Now. | `link_location`, `link_path` | Navigation link |
+| `trending_map_clicked` | Visitor selects a featured map. | `link_location`, `link_path` | Home or Trending Now |
+| `guide_opened` | Visitor follows a guide link. | `link_location`, `link_path` | Reading guide tabs or map controls |
+| `guide_entry_selected` | Visitor changes the selected question, leg or house. | `guide`, `book_id`, `entry_id` | Interactive map or list |
+| `map_layer_selected` | Visitor chooses a geography. | `guide`, `layer` | Novel or filming layer |
+| `guide_chapter_clicked` / `guide_explorer_clicked` | Visitor opens the chapter or complete route. | `link_location`, `link_path` | Map links below the figure |
 | `book_selected` | Visitor selected a different book. | `book_id`, `book_title`, `previous_book_id`, `method` | Book selector change |
 | `chapter_selected` | Visitor moved to a different chapter. | `book_id`, `book_title`, `chapter_number`, `chapter_title`, `previous_chapter`, `method` | Previous/next buttons or committed chapter slider change |
 | `chapter_playback_started` | Visitor started chapter playback. | `book_id`, `book_title`, `chapter_number` | Playback button |

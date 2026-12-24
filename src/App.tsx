@@ -6,7 +6,6 @@ import { getRouteAnalyticsProperties, trackEvent } from './lib/analytics'
 import { resolveDeepLinkSelection } from './lib/deepLinks'
 import { classifyPageRoute } from './lib/pageRoutes'
 import { useMapStore } from './store/mapStore'
-import './App.css'
 
 let initialMapViewTracked = false
 

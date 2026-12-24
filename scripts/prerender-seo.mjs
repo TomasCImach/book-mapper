@@ -1,50 +1,30 @@
 import fs from 'node:fs'
+import { readBooks } from './sitemap.mjs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { runnerImport } from 'vite'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
 const distDir = path.join(rootDir, 'dist')
-const bookDir = path.join(rootDir, 'src', 'data', 'books')
 const siteUrl = (process.env.SITE_URL ?? 'https://www.mappedfiction.com').replace(/\/+$/, '')
 
-const bookFiles = [
-  'journey-to-the-center-of-the-earth.json',
-  'around-the-world-in-eighty-days.json',
-  'twenty-thousand-leagues-under-the-sea.json',
-  'moby-dick.json',
-  'forrest-gump.json',
-  'pride-and-prejudice.json',
-  'a-room-with-a-view.json',
-  'alices-adventures-in-wonderland.json',
-  'frankenstein.json',
-  'crime-and-punishment.json',
-  'the-count-of-monte-cristo.json',
-  'the-adventures-of-sherlock-holmes.json',
-  'middlemarch.json',
-  'memoirs-of-the-court-of-queen-elizabeth.json',
-  'little-women.json',
-  'my-life-volume-1.json',
-  'dracula.json',
-  'genesis-abraham.json',
-  'genesis-jacob.json',
-  'genesis-joseph.json',
-  'exodus-to-promised-land.json',
-]
-
-const books = bookFiles.map((file) =>
-  JSON.parse(fs.readFileSync(path.join(bookDir, file), 'utf8')),
-)
+const books = readBooks()
 const models = books.map(createModel)
 const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')
+const { module: { guidePages } } = await runnerImport(
+  path.join(rootDir, 'src/guides/prerender.tsx'), { configFile: false },
+)
+const guides = guidePages(siteUrl)
 
 const pages = [
   homePage(models),
   booksIndexPage(models),
   authorsIndexPage(models),
   locationsIndexPage(models),
+  ...guides,
   ...models.flatMap((model) => [
-    bookPage(model),
+    ...(guides.some((guide) => guide.route === bookPath(model.book)) ? [] : [bookPage(model)]),
     routePage(model),
     ...model.book.chapters.map((chapter) => chapterPage(model, chapter.number)),
   ]),
@@ -126,6 +106,7 @@ function homePage(activeModels) {
         ${statCard('Route segments', String(totalSegments))}
         ${statCard('Mapped distance', formatDistance(totalDistance))}
       </div>
+      ${trendingLinks()}
       <h2>Mapped titles</h2>
       <p><a href="/titles/">Browse every mapped title</a>, <a href="/authors/">creator page</a>, or <a href="/locations/">map location</a>.</p>
       <div class="seo-card-grid">${cards}</div>
@@ -198,6 +179,7 @@ function booksIndexPage(activeModels) {
       ])}
       <p class="seo-kicker">Title catalog</p>
       <h1>Mapped titles with 3D story routes</h1>
+      ${trendingLinks()}
       <p>This catalog lists every title currently modeled in Mapped Fiction. Each title has a crawlable overview, complete route table, chapter-by-chapter or scene-by-scene pages, source references, and an interactive 3D map state.</p>
       <div class="seo-summary-grid">
         ${statCard('Titles', String(activeModels.length))}
@@ -790,6 +772,7 @@ function writePage(page) {
 
   fs.mkdirSync(path.dirname(file), { recursive: true })
   fs.writeFileSync(file, html)
+  if (page.mapSvg) fs.writeFileSync(path.join(path.dirname(file), 'map.svg'), page.mapSvg)
 }
 
 function renderHtml(page) {
@@ -805,6 +788,7 @@ function renderHtml(page) {
     .join('\n')
   const seoHead = `
     <link rel="canonical" href="${escapeAttr(canonical)}" />
+    ${page.image ? `<meta property="og:image" content="${escapeAttr(siteUrl + page.image)}" />` : ''}
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${escapeAttr(page.title)}" />
     <meta property="og:description" content="${escapeAttr(page.description)}" />
@@ -817,7 +801,9 @@ function renderHtml(page) {
     <article class="seo-document">
       <div class="seo-shell">
         <img class="seo-logo" src="/mappedfiction-logo.svg" alt="Mapped Fiction" />
+        ${siteNav()}
         ${page.body}
+        ${siteFooter()}
       </div>
     </article>`
 
@@ -829,7 +815,8 @@ function renderHtml(page) {
       `<meta name="description" content="${escapeAttr(page.description)}" />`,
     )
     .replace('<!--seo-head-->', seoHead)
-    .replace('<!--seo-body-->', article)
+    .replace('<div id="app-root"></div>', () => `<div id="app-root">${page.guideHtml ?? ''}</div>`)
+    .replace('<!--seo-body-->', () => page.guideHtml ? '' : article)
 }
 
 function outputFileForRoute(route) {
@@ -847,6 +834,35 @@ function isCatalogPageRoute(route) {
     route === '/locations/' ||
     route.startsWith('/authors/')
   )
+}
+
+function siteNav() {
+  return `
+    <nav class="seo-site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/trending/" data-analytics-event="trending_opened">Trending Now</a>
+      <a href="/titles/">Titles</a>
+      <a href="/locations/">Locations</a>
+    </nav>`
+}
+
+function trendingLinks() {
+  return `<section class="seo-featured" data-analytics-location="catalog_trending">
+    <h2><a href="/trending/" data-analytics-event="trending_opened">Trending Now</a></h2>
+    <p>${guides.filter((guide) => guide.route !== '/trending/')
+      .map((guide) => `<a href="${guide.route}">${escapeHtml(guide.title.split(' | ')[0])}</a>`)
+      .join(' · ')}</p>
+  </section>`
+}
+
+function siteFooter() {
+  return `
+    <footer class="seo-footer">
+      <p>Mapped Fiction publishes source-linked story route maps with coordinates, distances, confidence labels, and chapter or scene notes.</p>
+      <nav aria-label="Footer">
+        <a href="/trending/" data-analytics-event="trending_opened">Trending Now</a>
+      </nav>
+    </footer>`
 }
 
 function breadcrumb(items) {

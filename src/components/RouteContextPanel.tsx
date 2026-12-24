@@ -33,11 +33,11 @@ export function RouteContextPanel() {
   const [isOpen, setIsOpen] = useState(() =>
     typeof window === 'undefined'
       ? true
-      : window.matchMedia('(min-width: 720px)').matches,
+      : window.matchMedia('(min-width: 901px)').matches,
   )
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(min-width: 720px)')
+    const mediaQuery = window.matchMedia('(min-width: 901px)')
 
     function handleViewportChange(event: MediaQueryListEvent) {
       if (!event.matches) {

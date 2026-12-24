@@ -1,0 +1,103 @@
+import { useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, Maximize, Minus, Plus } from 'lucide-react'
+import type { StoryKey } from '../lib/guideRoutes'
+import { trackEvent } from '../lib/analytics'
+import { stories, type Entry } from './guideData'
+import { RegionalChart } from './RegionalChart'
+import { width } from './chart'
+
+type GuideMapProps = {
+  page: StoryKey
+  entry: Entry
+  select: (id: string) => void
+  novel: boolean
+  setNovel: (value: boolean) => void
+}
+
+const origin = { x: 0, y: 0 }
+
+export function GuideMap({ page, entry, select, novel, setNovel }: GuideMapProps) {
+  const entries = stories[page].entries
+  const index = entries.indexOf(entry)
+  const [zoom, setZoom] = useState(1)
+  const [shift, setShift] = useState(origin)
+  const drag = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null)
+  const moved = useRef(false)
+
+  function changeZoom(value: number) {
+    setZoom(value)
+    setShift(value === 1 ? origin : { x: shift.x * value / zoom, y: shift.y * value / zoom })
+  }
+
+  function move(x: number, y: number) {
+    const bound = (value: number) => Math.min(220 * zoom, Math.max(-220 * zoom, value))
+    setShift({ x: bound(x), y: bound(y) })
+  }
+
+  function showNovel(value: boolean) {
+    setNovel(value)
+    changeZoom(1)
+    trackEvent('map_layer_selected', { guide: page, layer: value ? 'novel' : 'filming' })
+  }
+
+  const title = entry.estate ? (novel ? entry.label : entry.estate.name) : entry.label
+  const legend = entry.estate
+    ? (novel ? 'Approximate settings' : 'Real filming locations')
+    : entry.id === 'first-year' ? 'Story overview' : 'Illustrative route'
+  return (
+    <figure className="guide-figure">
+      {entry.estate && (
+        <div className="guide-switch" role="group" aria-label="Compare settings">
+          <button type="button" aria-pressed={!novel} onClick={() => showNovel(false)}>Netflix 2026</button>
+          <button type="button" aria-pressed={novel} onClick={() => showNovel(true)}>Austen’s novel</button>
+        </div>
+      )}
+      <div className="guide-chart" data-zoomed={zoom > 1}
+        tabIndex={zoom > 1 ? 0 : undefined}
+        role="group" aria-label="Map. Zoom in to pan by dragging or using the arrow keys."
+        onKeyDown={(event) => {
+          if (zoom === 1) return
+          const delta = { ArrowLeft: [35, 0], ArrowRight: [-35, 0], ArrowUp: [0, 35], ArrowDown: [0, -35] }[event.key]
+          if (!delta) return
+          event.preventDefault()
+          move(shift.x + delta[0], shift.y + delta[1])
+        }}
+        onPointerDown={(event) => {
+          moved.current = false
+          if (zoom === 1 || event.button !== 0 || (event.target as Element).closest('button, a')) return
+          event.currentTarget.setPointerCapture(event.pointerId)
+          drag.current = { x: event.clientX, y: event.clientY, startX: shift.x, startY: shift.y }
+        }}
+        onPointerMove={(event) => {
+          const start = drag.current
+          if (!start) return
+          const ratio = width / event.currentTarget.clientWidth
+          const dx = event.clientX - start.x
+          const dy = event.clientY - start.y
+          if (Math.hypot(dx, dy) > 4) moved.current = true
+          move(start.startX + dx * ratio, start.startY + dy * ratio)
+        }}
+        onLostPointerCapture={() => { drag.current = null }}
+        onClickCapture={(event) => {
+          if (moved.current && event.detail > 0) {
+            event.preventDefault()
+            event.stopPropagation()
+            moved.current = false
+          }
+        }}
+      >
+        <RegionalChart page={page} entry={entry} novel={novel} zoom={zoom} shift={shift} onSelect={select} />
+        <div className="guide-zoom" role="group" aria-label="Zoom controls" data-requires-js="">
+          <button aria-label="Zoom in" disabled={zoom >= 4} onClick={() => changeZoom(zoom * 2)}><Plus size={17} /></button>
+          <button aria-label="Zoom out" disabled={zoom === 1} onClick={() => changeZoom(zoom / 2)}><Minus size={17} /></button>
+          <button aria-label="Fit map" disabled={zoom === 1} onClick={() => changeZoom(1)}><Maximize size={16} /></button>
+        </div>
+      </div>
+      <figcaption>
+        <button aria-label="Previous map" onClick={() => select(entries[(index + entries.length - 1) % entries.length].id)}><ArrowLeft size={18} /></button>
+        <span aria-live="polite">{title}<small>{legend} · {index + 1} of {entries.length}</small></span>
+        <button aria-label="Next map" onClick={() => select(entries[(index + 1) % entries.length].id)}><ArrowRight size={18} /></button>
+      </figcaption>
+    </figure>
+  )
+}

@@ -1,0 +1,1535 @@
+{
+  "$schema": "../book-map.schema.json",
+  "schemaVersion": 1,
+  "id": "harry-potter-and-the-philosophers-stone",
+  "title": "Harry Potter and the Philosopher’s Stone",
+  "author": "J. K. Rowling",
+  "source": {
+    "label": "Book guide",
+    "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/"
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Boy Who Lived"
+    },
+    {
+      "number": 2,
+      "title": "The Vanishing Glass"
+    },
+    {
+      "number": 3,
+      "title": "The Letters from No One"
+    },
+    {
+      "number": 4,
+      "title": "The Keeper of the Keys"
+    },
+    {
+      "number": 5,
+      "title": "Diagon Alley"
+    },
+    {
+      "number": 6,
+      "title": "The Journey from Platform Nine and Three-Quarters"
+    },
+    {
+      "number": 7,
+      "title": "The Sorting Hat"
+    },
+    {
+      "number": 8,
+      "title": "The Potions Master"
+    },
+    {
+      "number": 9,
+      "title": "The Midnight Duel"
+    },
+    {
+      "number": 10,
+      "title": "Hallowe’en"
+    },
+    {
+      "number": 11,
+      "title": "Quidditch"
+    },
+    {
+      "number": 12,
+      "title": "The Mirror of Erised"
+    },
+    {
+      "number": 13,
+      "title": "Nicolas Flamel"
+    },
+    {
+      "number": 14,
+      "title": "Norbert the Norwegian Ridgeback"
+    },
+    {
+      "number": 15,
+      "title": "The Forbidden Forest"
+    },
+    {
+      "number": 16,
+      "title": "Through the Trapdoor"
+    },
+    {
+      "number": 17,
+      "title": "The Man with Two Faces"
+    }
+  ],
+  "media": {
+    "road": {
+      "label": "Car",
+      "color": "#ae8541"
+    },
+    "rail": {
+      "label": "Train",
+      "color": "#387c9e"
+    },
+    "city": {
+      "label": "London transfer",
+      "color": "#9562ac"
+    },
+    "express": {
+      "label": "Hogwarts Express",
+      "color": "#c53e32"
+    },
+    "foot": {
+      "label": "On foot",
+      "color": "#438553"
+    },
+    "boat": {
+      "label": "Boat",
+      "color": "#13989c"
+    }
+  },
+  "waypoints": [
+    {
+      "id": "privet-drive",
+      "name": "Privet Drive",
+      "chapter": 1,
+      "position": {
+        "lat": 51.393,
+        "lon": -0.445
+      },
+      "confidence": "fictional",
+      "notes": "Little Whinging is fictional. This point represents a suburb in Surrey."
+    },
+    {
+      "id": "cokeworth",
+      "name": "Cokeworth",
+      "chapter": 3,
+      "position": {
+        "lat": 52.526,
+        "lon": -1.99
+      },
+      "confidence": "fictional",
+      "notes": "The Railview Hotel is in a fictional industrial town in the English Midlands. The pin stands for the region."
+    },
+    {
+      "id": "coastal-town",
+      "name": "Coastal town",
+      "chapter": 3,
+      "position": {
+        "lat": 51.355,
+        "lon": -2.987
+      },
+      "confidence": "estimated",
+      "notes": "The book leaves the coast unnamed. A point on the Bristol Channel lets us illustrate the crossing and the later transfer to a train."
+    },
+    {
+      "id": "hut-on-the-rock",
+      "name": "Hut on the Rock",
+      "chapter": 3,
+      "position": {
+        "lat": 51.368,
+        "lon": -3.032
+      },
+      "confidence": "fictional",
+      "notes": "An unnamed stretch of sea separates the hut from the town. Both coastal pins are illustrative."
+    },
+    {
+      "id": "diagon-alley",
+      "name": "Diagon Alley",
+      "chapter": 5,
+      "position": {
+        "lat": 51.5141,
+        "lon": -0.1296
+      },
+      "confidence": "fictional",
+      "notes": "The London pin marks the Charing Cross Road area, the street associated with the Leaky Cauldron entrance."
+    },
+    {
+      "id": "paddington-station",
+      "name": "Paddington Station",
+      "chapter": 5,
+      "position": {
+        "lat": 51.5154,
+        "lon": -0.1755
+      },
+      "confidence": "confirmed",
+      "notes": "The London terminus where the shopping trip ends. The journey to school begins at a different station."
+    },
+    {
+      "id": "kings-cross",
+      "name": "King’s Cross",
+      "chapter": 6,
+      "position": {
+        "lat": 51.5308,
+        "lon": -0.1238
+      },
+      "confidence": "confirmed",
+      "notes": "The station in London is real. Platform 9¾ belongs to the story."
+    },
+    {
+      "id": "hogsmeade-station",
+      "name": "Hogsmeade Station",
+      "chapter": 6,
+      "position": {
+        "lat": 56.697,
+        "lon": -4.269
+      },
+      "confidence": "fictional",
+      "notes": "The train ends near Hogwarts. A Highland loch provides scale for the approach. The book supplies no coordinates."
+    },
+    {
+      "id": "black-lake-landing",
+      "name": "Lake shore",
+      "chapter": 6,
+      "position": {
+        "lat": 56.6905,
+        "lon": -4.281
+      },
+      "confidence": "fictional",
+      "notes": "A short walk separates the train platform from the boats. The shore is a schematic point."
+    },
+    {
+      "id": "hogwarts",
+      "name": "Hogwarts",
+      "chapter": 6,
+      "position": {
+        "lat": 56.6765,
+        "lon": -4.298
+      },
+      "confidence": "fictional",
+      "notes": "The pin represents the school and grounds in the Scottish Highlands. Interior rooms and nearby paths have no measured coordinates."
+    }
+  ],
+  "paths": [
+    {
+      "id": "surrey-to-cokeworth",
+      "title": "From Privet Drive to the Railview Hotel",
+      "medium": "road",
+      "start": {
+        "waypointId": "privet-drive"
+      },
+      "end": {
+        "waypointId": "cokeworth"
+      },
+      "chapterStart": 3,
+      "chapterEnd": 3,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The escape starts in Surrey and pauses in the Midlands. The towns and the road between them are illustrative.",
+      "sourceRefs": [
+        {
+          "chapter": 3,
+          "label": "Harry Potter Lexicon · The Letters from No One",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps3/"
+        },
+        {
+          "chapter": 3,
+          "label": "Privet Drive in Surrey",
+          "url": "https://www.harrypotter.com/fact-file/locations/number-four-privet-drive"
+        },
+        {
+          "chapter": 3,
+          "label": "J. K. Rowling on Cokeworth",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/cokeworth"
+        }
+      ],
+      "points": [
+        {
+          "lat": 51.48,
+          "lon": -0.53
+        },
+        {
+          "lat": 51.66,
+          "lon": -0.88
+        },
+        {
+          "lat": 51.765,
+          "lon": -1.216
+        },
+        {
+          "lat": 52.06,
+          "lon": -1.33
+        },
+        {
+          "lat": 52.31,
+          "lon": -1.73
+        },
+        {
+          "lat": 52.44,
+          "lon": -1.88
+        }
+      ]
+    },
+    {
+      "id": "cokeworth-coast",
+      "title": "The drive to the coast",
+      "medium": "road",
+      "start": {
+        "waypointId": "cokeworth"
+      },
+      "end": {
+        "waypointId": "coastal-town"
+      },
+      "chapterStart": 3,
+      "chapterEnd": 3,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "No particular stretch of coast is identified. This western approach is a drawing choice, so the mileage depends on the model.",
+      "sourceRefs": [
+        {
+          "chapter": 3,
+          "label": "Harry Potter Lexicon · The Letters from No One",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps3/"
+        },
+        {
+          "chapter": 3,
+          "label": "J. K. Rowling on Cokeworth",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/cokeworth"
+        }
+      ],
+      "points": [
+        {
+          "lat": 52.24,
+          "lon": -2.16
+        },
+        {
+          "lat": 51.88,
+          "lon": -2.215
+        },
+        {
+          "lat": 51.57,
+          "lon": -2.55
+        },
+        {
+          "lat": 51.46,
+          "lon": -2.77
+        },
+        {
+          "lat": 51.36,
+          "lon": -2.92
+        }
+      ]
+    },
+    {
+      "id": "crossing-to-hut",
+      "title": "Out to the hut",
+      "medium": "boat",
+      "start": {
+        "waypointId": "coastal-town"
+      },
+      "end": {
+        "waypointId": "hut-on-the-rock"
+      },
+      "chapterStart": 3,
+      "chapterEnd": 3,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "A borrowed boat takes the family offshore. The length of the crossing is unknown.",
+      "sourceRefs": [
+        {
+          "chapter": 3,
+          "label": "Harry Potter Lexicon · The Letters from No One",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps3/"
+        }
+      ],
+      "points": [
+        {
+          "lat": 51.358,
+          "lon": -3.004
+        },
+        {
+          "lat": 51.364,
+          "lon": -3.013
+        }
+      ]
+    },
+    {
+      "id": "back-to-shore",
+      "title": "Back to the mainland",
+      "medium": "boat",
+      "start": {
+        "waypointId": "hut-on-the-rock"
+      },
+      "end": {
+        "waypointId": "coastal-town"
+      },
+      "chapterStart": 5,
+      "chapterEnd": 5,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The small boat returns to land before the journey to London. The model reuses the outward crossing.",
+      "sourceRefs": [
+        {
+          "chapter": 5,
+          "label": "Harry Potter Lexicon · Diagon Alley",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps5/"
+        }
+      ],
+      "points": [
+        {
+          "lat": 51.364,
+          "lon": -3.013
+        },
+        {
+          "lat": 51.358,
+          "lon": -3.004
+        }
+      ]
+    },
+    {
+      "id": "coast-to-london",
+      "title": "Into London for school supplies",
+      "medium": "rail",
+      "start": {
+        "waypointId": "coastal-town"
+      },
+      "end": {
+        "waypointId": "diagon-alley"
+      },
+      "chapterStart": 5,
+      "chapterEnd": 5,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The trip combines a train and a transfer within London. The departure town and the London arrival station are unspecified. The pin picks up the story near the Leaky Cauldron.",
+      "sourceRefs": [
+        {
+          "chapter": 5,
+          "label": "Harry Potter Lexicon · Diagon Alley",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps5/"
+        },
+        {
+          "chapter": 5,
+          "label": "The entrance on Charing Cross Road",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/the-leaky-cauldron"
+        }
+      ],
+      "points": [
+        {
+          "lat": 51.35,
+          "lon": -2.924
+        },
+        {
+          "lat": 51.445,
+          "lon": -2.58
+        },
+        {
+          "lat": 51.377,
+          "lon": -2.36
+        },
+        {
+          "lat": 51.464,
+          "lon": -2.11
+        },
+        {
+          "lat": 51.565,
+          "lon": -1.79
+        },
+        {
+          "lat": 51.455,
+          "lon": -0.972
+        },
+        {
+          "lat": 51.512,
+          "lon": -0.58
+        },
+        {
+          "lat": 51.515,
+          "lon": -0.179
+        }
+      ]
+    },
+    {
+      "id": "diagon-to-paddington",
+      "title": "The transfer to Paddington",
+      "medium": "city",
+      "start": {
+        "waypointId": "diagon-alley"
+      },
+      "end": {
+        "waypointId": "paddington-station"
+      },
+      "chapterStart": 5,
+      "chapterEnd": 5,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The two London locations bracket the end of the shopping trip. The line illustrates a transfer across town.",
+      "sourceRefs": [
+        {
+          "chapter": 5,
+          "label": "Harry Potter Lexicon · Diagon Alley",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps5/"
+        },
+        {
+          "chapter": 5,
+          "label": "The entrance on Charing Cross Road",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/the-leaky-cauldron"
+        },
+        {
+          "chapter": 5,
+          "label": "Paddington and the return to Surrey",
+          "url": "https://www.hp-lexicon.org/place/great-britain-united-kingdom/england/london/paddington-station/"
+        }
+      ],
+      "points": [
+        {
+          "lat": 51.516,
+          "lon": -0.131
+        },
+        {
+          "lat": 51.515,
+          "lon": -0.151
+        },
+        {
+          "lat": 51.519,
+          "lon": -0.167
+        }
+      ]
+    },
+    {
+      "id": "paddington-surrey",
+      "title": "Home for the rest of the summer",
+      "medium": "rail",
+      "start": {
+        "waypointId": "paddington-station"
+      },
+      "end": {
+        "waypointId": "privet-drive"
+      },
+      "chapterStart": 5,
+      "chapterEnd": 5,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The book names Paddington. Little Whinging and its rail connection are fictional, so the line represents the journey home.",
+      "sourceRefs": [
+        {
+          "chapter": 5,
+          "label": "Harry Potter Lexicon · Diagon Alley",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps5/"
+        },
+        {
+          "chapter": 5,
+          "label": "Paddington and the return to Surrey",
+          "url": "https://www.hp-lexicon.org/place/great-britain-united-kingdom/england/london/paddington-station/"
+        },
+        {
+          "chapter": 5,
+          "label": "Privet Drive in Surrey",
+          "url": "https://www.harrypotter.com/fact-file/locations/number-four-privet-drive"
+        }
+      ],
+      "points": [
+        {
+          "lat": 51.513,
+          "lon": -0.22
+        },
+        {
+          "lat": 51.503,
+          "lon": -0.294
+        },
+        {
+          "lat": 51.458,
+          "lon": -0.355
+        },
+        {
+          "lat": 51.423,
+          "lon": -0.408
+        }
+      ]
+    },
+    {
+      "id": "surrey-kings-cross",
+      "title": "A lift to King’s Cross",
+      "medium": "road",
+      "start": {
+        "waypointId": "privet-drive"
+      },
+      "end": {
+        "waypointId": "kings-cross"
+      },
+      "chapterStart": 6,
+      "chapterEnd": 6,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The Dursleys drive Harry to London on 1 September. The starting point and streets are approximate.",
+      "sourceRefs": [
+        {
+          "chapter": 6,
+          "label": "Harry Potter Lexicon · The Journey from Platform Nine and Three-Quarters",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps6/"
+        },
+        {
+          "chapter": 6,
+          "label": "J. K. Rowling on King’s Cross",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/kings-cross-station"
+        }
+      ],
+      "points": [
+        {
+          "lat": 51.422,
+          "lon": -0.394
+        },
+        {
+          "lat": 51.472,
+          "lon": -0.324
+        },
+        {
+          "lat": 51.493,
+          "lon": -0.237
+        },
+        {
+          "lat": 51.52,
+          "lon": -0.169
+        },
+        {
+          "lat": 51.527,
+          "lon": -0.137
+        }
+      ]
+    },
+    {
+      "id": "hogwarts-express",
+      "title": "Hogwarts Express to Hogsmeade",
+      "medium": "express",
+      "start": {
+        "waypointId": "kings-cross"
+      },
+      "end": {
+        "waypointId": "hogsmeade-station"
+      },
+      "chapterStart": 6,
+      "chapterEnd": 6,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The story names the terminals. This illustration borrows the East Coast corridor into Scotland, then turns into the Highlands. The bends are geographic references. No intermediate stops or exact mileage are given.",
+      "sourceRefs": [
+        {
+          "chapter": 6,
+          "label": "Harry Potter Lexicon · The Journey from Platform Nine and Three-Quarters",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps6/"
+        },
+        {
+          "chapter": 6,
+          "label": "The Hogwarts Express",
+          "url": "https://www.harrypotter.com/fact-file/magical-miscellany/hogwarts-express"
+        },
+        {
+          "chapter": 6,
+          "label": "Hogsmeade station",
+          "url": "https://www.harrypotter.com/fact-file/locations/hogsmeade-station"
+        },
+        {
+          "chapter": 6,
+          "label": "Geographic reference for the model · Network Rail",
+          "url": "https://www.networkrail.co.uk/our-work/our-routes/east-coast/"
+        }
+      ],
+      "points": [
+        {
+          "lat": 51.566,
+          "lon": -0.108
+        },
+        {
+          "lat": 51.655,
+          "lon": -0.17
+        },
+        {
+          "lat": 51.802,
+          "lon": -0.206
+        },
+        {
+          "lat": 51.902,
+          "lon": -0.207
+        },
+        {
+          "lat": 52.06,
+          "lon": -0.26
+        },
+        {
+          "lat": 52.33,
+          "lon": -0.27
+        },
+        {
+          "lat": 52.575,
+          "lon": -0.25
+        },
+        {
+          "lat": 52.773,
+          "lon": -0.403
+        },
+        {
+          "lat": 52.906,
+          "lon": -0.644
+        },
+        {
+          "lat": 53.08,
+          "lon": -0.8
+        },
+        {
+          "lat": 53.316,
+          "lon": -0.947
+        },
+        {
+          "lat": 53.523,
+          "lon": -1.139
+        },
+        {
+          "lat": 53.71,
+          "lon": -1.168
+        },
+        {
+          "lat": 53.957,
+          "lon": -1.093
+        },
+        {
+          "lat": 54.23,
+          "lon": -1.372
+        },
+        {
+          "lat": 54.338,
+          "lon": -1.441
+        },
+        {
+          "lat": 54.52,
+          "lon": -1.547
+        },
+        {
+          "lat": 54.78,
+          "lon": -1.58
+        },
+        {
+          "lat": 54.967,
+          "lon": -1.618
+        },
+        {
+          "lat": 55.177,
+          "lon": -1.683
+        },
+        {
+          "lat": 55.394,
+          "lon": -1.636
+        },
+        {
+          "lat": 55.59,
+          "lon": -1.706
+        },
+        {
+          "lat": 55.774,
+          "lon": -2.01
+        },
+        {
+          "lat": 55.89,
+          "lon": -2.124
+        },
+        {
+          "lat": 55.927,
+          "lon": -2.332
+        },
+        {
+          "lat": 55.995,
+          "lon": -2.515
+        },
+        {
+          "lat": 55.95,
+          "lon": -2.8
+        },
+        {
+          "lat": 55.953,
+          "lon": -3.189
+        },
+        {
+          "lat": 55.944,
+          "lon": -3.303
+        },
+        {
+          "lat": 55.99,
+          "lon": -3.386
+        },
+        {
+          "lat": 56.063,
+          "lon": -3.4
+        },
+        {
+          "lat": 56.199,
+          "lon": -3.149
+        },
+        {
+          "lat": 56.362,
+          "lon": -3.315
+        },
+        {
+          "lat": 56.394,
+          "lon": -3.439
+        },
+        {
+          "lat": 56.55,
+          "lon": -3.576
+        },
+        {
+          "lat": 56.705,
+          "lon": -3.736
+        },
+        {
+          "lat": 56.765,
+          "lon": -3.86
+        },
+        {
+          "lat": 56.762,
+          "lon": -4.019
+        },
+        {
+          "lat": 56.721,
+          "lon": -4.154
+        }
+      ]
+    },
+    {
+      "id": "station-lake",
+      "title": "From the platform to the lake",
+      "medium": "foot",
+      "start": {
+        "waypointId": "hogsmeade-station"
+      },
+      "end": {
+        "waypointId": "black-lake-landing"
+      },
+      "chapterStart": 6,
+      "chapterEnd": 6,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "A path leads downhill from the train to the boats. The length and gradient are unknown.",
+      "sourceRefs": [
+        {
+          "chapter": 6,
+          "label": "Harry Potter Lexicon · The Journey from Platform Nine and Three-Quarters",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps6/"
+        }
+      ],
+      "points": [
+        {
+          "lat": 56.695,
+          "lon": -4.273
+        },
+        {
+          "lat": 56.694,
+          "lon": -4.279
+        }
+      ]
+    },
+    {
+      "id": "lake-to-hogwarts",
+      "title": "The first-years’ lake crossing",
+      "medium": "boat",
+      "start": {
+        "waypointId": "black-lake-landing"
+      },
+      "end": {
+        "waypointId": "hogwarts"
+      },
+      "chapterStart": 6,
+      "chapterEnd": 6,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The first-years cross the lake in small boats. The castle pin includes the landing and the final approach to the doors.",
+      "sourceRefs": [
+        {
+          "chapter": 6,
+          "label": "Harry Potter Lexicon · The Journey from Platform Nine and Three-Quarters",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps6/"
+        }
+      ],
+      "points": [
+        {
+          "lat": 56.685,
+          "lon": -4.29
+        },
+        {
+          "lat": 56.68,
+          "lon": -4.299
+        }
+      ]
+    },
+    {
+      "id": "hogwarts-express-return",
+      "title": "End of term at King’s Cross",
+      "medium": "express",
+      "start": {
+        "waypointId": "hogsmeade-station"
+      },
+      "end": {
+        "waypointId": "kings-cross"
+      },
+      "chapterStart": 17,
+      "chapterEnd": 17,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The train returns to London. We reverse the outward model and leave the transfer to the platform unmeasured.",
+      "sourceRefs": [
+        {
+          "chapter": 17,
+          "label": "Harry Potter Lexicon · The Man with Two Faces",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps17/"
+        },
+        {
+          "chapter": 17,
+          "label": "Hogsmeade station",
+          "url": "https://www.harrypotter.com/fact-file/locations/hogsmeade-station"
+        },
+        {
+          "chapter": 17,
+          "label": "J. K. Rowling on King’s Cross",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/kings-cross-station"
+        }
+      ],
+      "points": [
+        {
+          "lat": 56.721,
+          "lon": -4.154
+        },
+        {
+          "lat": 56.762,
+          "lon": -4.019
+        },
+        {
+          "lat": 56.765,
+          "lon": -3.86
+        },
+        {
+          "lat": 56.705,
+          "lon": -3.736
+        },
+        {
+          "lat": 56.55,
+          "lon": -3.576
+        },
+        {
+          "lat": 56.394,
+          "lon": -3.439
+        },
+        {
+          "lat": 56.362,
+          "lon": -3.315
+        },
+        {
+          "lat": 56.199,
+          "lon": -3.149
+        },
+        {
+          "lat": 56.063,
+          "lon": -3.4
+        },
+        {
+          "lat": 55.99,
+          "lon": -3.386
+        },
+        {
+          "lat": 55.944,
+          "lon": -3.303
+        },
+        {
+          "lat": 55.953,
+          "lon": -3.189
+        },
+        {
+          "lat": 55.95,
+          "lon": -2.8
+        },
+        {
+          "lat": 55.995,
+          "lon": -2.515
+        },
+        {
+          "lat": 55.927,
+          "lon": -2.332
+        },
+        {
+          "lat": 55.89,
+          "lon": -2.124
+        },
+        {
+          "lat": 55.774,
+          "lon": -2.01
+        },
+        {
+          "lat": 55.59,
+          "lon": -1.706
+        },
+        {
+          "lat": 55.394,
+          "lon": -1.636
+        },
+        {
+          "lat": 55.177,
+          "lon": -1.683
+        },
+        {
+          "lat": 54.967,
+          "lon": -1.618
+        },
+        {
+          "lat": 54.78,
+          "lon": -1.58
+        },
+        {
+          "lat": 54.52,
+          "lon": -1.547
+        },
+        {
+          "lat": 54.338,
+          "lon": -1.441
+        },
+        {
+          "lat": 54.23,
+          "lon": -1.372
+        },
+        {
+          "lat": 53.957,
+          "lon": -1.093
+        },
+        {
+          "lat": 53.71,
+          "lon": -1.168
+        },
+        {
+          "lat": 53.523,
+          "lon": -1.139
+        },
+        {
+          "lat": 53.316,
+          "lon": -0.947
+        },
+        {
+          "lat": 53.08,
+          "lon": -0.8
+        },
+        {
+          "lat": 52.906,
+          "lon": -0.644
+        },
+        {
+          "lat": 52.773,
+          "lon": -0.403
+        },
+        {
+          "lat": 52.575,
+          "lon": -0.25
+        },
+        {
+          "lat": 52.33,
+          "lon": -0.27
+        },
+        {
+          "lat": 52.06,
+          "lon": -0.26
+        },
+        {
+          "lat": 51.902,
+          "lon": -0.207
+        },
+        {
+          "lat": 51.802,
+          "lon": -0.206
+        },
+        {
+          "lat": 51.655,
+          "lon": -0.17
+        },
+        {
+          "lat": 51.566,
+          "lon": -0.108
+        }
+      ]
+    }
+  ],
+  "chapterFacts": [
+    {
+      "chapter": 1,
+      "movement": "stationary",
+      "anchor": "Privet Drive, Little Whinging",
+      "locationFacts": [
+        "The doorstep at number four establishes the Surrey end of the story."
+      ],
+      "deltaFacts": [
+        "The arrival is recorded at the house. The previous flight has no complete itinerary."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 1,
+          "label": "Harry Potter Lexicon · The Boy Who Lived",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps1/"
+        },
+        {
+          "chapter": 1,
+          "label": "Privet Drive in Surrey",
+          "url": "https://www.harrypotter.com/fact-file/locations/number-four-privet-drive"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "movement": "stationary",
+      "anchor": "Home and the zoo",
+      "locationFacts": [
+        "The birthday outing leads to the reptile house. The novel leaves the zoo unnamed."
+      ],
+      "deltaFacts": [
+        "We keep the Surrey anchor and omit mileage for an unidentified destination."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 2,
+          "label": "Harry Potter Lexicon · The Vanishing Glass",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps2/"
+        },
+        {
+          "chapter": 2,
+          "label": "Privet Drive in Surrey",
+          "url": "https://www.harrypotter.com/fact-file/locations/number-four-privet-drive"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "movement": "surface",
+      "anchor": "The Railview Hotel and the hut",
+      "locationFacts": [
+        "The letters follow the family to Cokeworth. A night in a hotel gives way to a much more isolated refuge."
+      ],
+      "deltaFacts": [
+        "Two drives and a small boat crossing separate the house from the offshore hut. The coast is schematic."
+      ],
+      "slopeFacts": [
+        "The regional map uses surface positions."
+      ],
+      "xyzEstimate": "The displacement uses the illustrated route and approximate fictional positions.",
+      "segmentIds": [
+        "surrey-to-cokeworth",
+        "cokeworth-coast",
+        "crossing-to-hut"
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        {
+          "chapter": 3,
+          "label": "Harry Potter Lexicon · The Letters from No One",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps3/"
+        },
+        {
+          "chapter": 3,
+          "label": "J. K. Rowling on Cokeworth",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/cokeworth"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "movement": "stationary",
+      "anchor": "Inside the hut",
+      "locationFacts": [
+        "The storm isolates the hut from the mainland. The letter finally reaches its reader here."
+      ],
+      "deltaFacts": [
+        "The next measured journey begins when the boat goes back to town."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 4,
+          "label": "Harry Potter Lexicon · The Keeper of the Keys",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps4/"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "movement": "surface",
+      "anchor": "Diagon Alley and Paddington",
+      "locationFacts": [
+        "A train and a trip through London bring Harry to a concealed shopping street. The return to Surrey begins at Paddington."
+      ],
+      "deltaFacts": [
+        "The map groups the shopping stops at the entrance to the alley. The vaults below Gringotts have no measured depth."
+      ],
+      "slopeFacts": [
+        "The regional map uses surface positions."
+      ],
+      "xyzEstimate": "The displacement uses the illustrated route and approximate fictional positions.",
+      "segmentIds": [
+        "back-to-shore",
+        "coast-to-london",
+        "diagon-to-paddington",
+        "paddington-surrey"
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        {
+          "chapter": 5,
+          "label": "Harry Potter Lexicon · Diagon Alley",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps5/"
+        },
+        {
+          "chapter": 5,
+          "label": "The entrance on Charing Cross Road",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/the-leaky-cauldron"
+        },
+        {
+          "chapter": 5,
+          "label": "Paddington and the return to Surrey",
+          "url": "https://www.hp-lexicon.org/place/great-britain-united-kingdom/england/london/paddington-station/"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "movement": "surface",
+      "anchor": "King’s Cross, Hogsmeade and the lake",
+      "locationFacts": [
+        "The train leaves London at 11 am on 1 September and reaches Hogsmeade after dark. First-years walk to the water and cross by boat."
+      ],
+      "deltaFacts": [
+        "The drive to London, the train, the path and the lake crossing are four different legs. Only the station in London has a confirmed location."
+      ],
+      "slopeFacts": [
+        "The path slopes towards the lake. No elevation profile survives in the text."
+      ],
+      "xyzEstimate": "The displacement uses the illustrated route and approximate fictional positions.",
+      "segmentIds": [
+        "surrey-kings-cross",
+        "hogwarts-express",
+        "station-lake",
+        "lake-to-hogwarts"
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        {
+          "chapter": 6,
+          "label": "Harry Potter Lexicon · The Journey from Platform Nine and Three-Quarters",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps6/"
+        },
+        {
+          "chapter": 6,
+          "label": "J. K. Rowling on King’s Cross",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/kings-cross-station"
+        },
+        {
+          "chapter": 6,
+          "label": "The Hogwarts Express",
+          "url": "https://www.harrypotter.com/fact-file/magical-miscellany/hogwarts-express"
+        },
+        {
+          "chapter": 6,
+          "label": "Hogsmeade station",
+          "url": "https://www.harrypotter.com/fact-file/locations/hogsmeade-station"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "movement": "stationary",
+      "anchor": "The Great Hall",
+      "locationFacts": [
+        "The entrance hall gives way to the Great Hall for the Sorting. The route then turns towards the dormitories."
+      ],
+      "deltaFacts": [
+        "The castle pin covers these indoor spaces."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 7,
+          "label": "Harry Potter Lexicon · The Sorting Hat",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps7/"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "movement": "stationary",
+      "anchor": "The dungeons and the grounds",
+      "locationFacts": [
+        "A classroom below the castle contrasts with the gamekeeper’s hut near the forest."
+      ],
+      "deltaFacts": [
+        "Daily walks on the grounds stay within the school pin."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 8,
+          "label": "Harry Potter Lexicon · The Potions Master",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps8/"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "movement": "stationary",
+      "anchor": "Flying field and third-floor corridor",
+      "locationFacts": [
+        "The first flying lesson takes place outdoors. A nighttime detour ends in a forbidden corridor."
+      ],
+      "deltaFacts": [
+        "The field and the corridor belong to the same school site."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 9,
+          "label": "Harry Potter Lexicon · The Midnight Duel",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps9/"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "movement": "stationary",
+      "anchor": "The Great Hall and the bathroom",
+      "locationFacts": [
+        "A warning during the feast sends pupils out of the hall. The danger turns up elsewhere in the castle."
+      ],
+      "deltaFacts": [
+        "The map keeps this change of rooms inside Hogwarts."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 10,
+          "label": "Harry Potter Lexicon · Hallowe’en",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps10/"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "movement": "stationary",
+      "anchor": "The Quidditch pitch",
+      "locationFacts": [
+        "The match brings the school out to the pitch. The players’ movements are confined to the game."
+      ],
+      "deltaFacts": [
+        "No flight distances are added for play above the field."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 11,
+          "label": "Harry Potter Lexicon · Quidditch",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps11/"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "movement": "stationary",
+      "anchor": "The library and an unused classroom",
+      "locationFacts": [
+        "A visit to the restricted section leads to a classroom containing a mirror."
+      ],
+      "deltaFacts": [
+        "The mirror moves later. Its first room has no fixed position on a geographical map."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 12,
+          "label": "Harry Potter Lexicon · The Mirror of Erised",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps12/"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "movement": "stationary",
+      "anchor": "Gryffindor Tower and the Quidditch pitch",
+      "locationFacts": [
+        "Research in the common room gives way to another match and a meeting near the forest."
+      ],
+      "deltaFacts": [
+        "These movements remain within the school grounds."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 13,
+          "label": "Harry Potter Lexicon · Nicolas Flamel",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps13/"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "movement": "stationary",
+      "anchor": "The hut and the tallest tower",
+      "locationFacts": [
+        "The dragon starts life in the hut. The tower becomes the departure point for a very different journey."
+      ],
+      "deltaFacts": [
+        "The dragon travels onwards to Romania. The student route remains at Hogwarts."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 14,
+          "label": "Harry Potter Lexicon · Norbert the Norwegian Ridgeback",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps14/"
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "movement": "stationary",
+      "anchor": "The Forbidden Forest",
+      "locationFacts": [
+        "Detention takes the students beyond the castle to a search among the trees."
+      ],
+      "deltaFacts": [
+        "The paths branch but the text supplies no reliable scale for the forest."
+      ],
+      "slopeFacts": [
+        "No vertical distance is assigned to this scene."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 15,
+          "label": "Harry Potter Lexicon · The Forbidden Forest",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps15/"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "movement": "descent",
+      "anchor": "Below the third-floor corridor",
+      "locationFacts": [
+        "A trapdoor leads down through a series of obstacles beneath the school."
+      ],
+      "deltaFacts": [
+        "The sequence establishes a descent without enough information to calculate its depth."
+      ],
+      "slopeFacts": [
+        "The direction is down. The gradient is unknown."
+      ],
+      "xyzEstimate": "No additional regional distance is counted.",
+      "segmentIds": [],
+      "confidence": "textual",
+      "sourceRefs": [
+        {
+          "chapter": 16,
+          "label": "Harry Potter Lexicon · Through the Trapdoor",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps16/"
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "movement": "return",
+      "anchor": "The hospital wing and the journey home",
+      "locationFacts": [
+        "The end-of-term feast takes place at school. The last rail journey brings the students back to London."
+      ],
+      "deltaFacts": [
+        "The southbound train is separate from the outward trip. The mapped year ends at King’s Cross."
+      ],
+      "slopeFacts": [
+        "The regional map uses surface positions."
+      ],
+      "xyzEstimate": "The displacement uses the illustrated route and approximate fictional positions.",
+      "segmentIds": [
+        "hogwarts-express-return"
+      ],
+      "confidence": "estimated",
+      "sourceRefs": [
+        {
+          "chapter": 17,
+          "label": "Harry Potter Lexicon · The Man with Two Faces",
+          "url": "https://www.hp-lexicon.org/source/the-harry-potter-novels/ps/ps17/"
+        },
+        {
+          "chapter": 17,
+          "label": "Hogsmeade station",
+          "url": "https://www.harrypotter.com/fact-file/locations/hogsmeade-station"
+        },
+        {
+          "chapter": 17,
+          "label": "J. K. Rowling on King’s Cross",
+          "url": "https://www.harrypotter.com/writing-by-jk-rowling/kings-cross-station"
+        }
+      ]
+    }
+  ]
+}

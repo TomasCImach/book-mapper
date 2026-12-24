@@ -266,6 +266,10 @@
     "road": {
       "label": "Road journey",
       "color": "#9c7a4f"
+    },
+    "horse": {
+      "label": "Horseback",
+      "color": "#9b6445"
     }
   },
   "waypoints": [
@@ -285,20 +289,22 @@
       "name": "Netherfield Park",
       "chapter": 1,
       "position": {
-        "lat": 51.83,
-        "lon": -0.18
+        "lat": 51.833,
+        "lon": -0.17
       },
-      "confidence": "fictional"
+      "confidence": "fictional",
+      "notes": "Bingley’s rented estate is three miles from Longbourn. Its precise location is imaginary."
     },
     {
       "id": "meryton",
       "name": "Meryton",
       "chapter": 7,
       "position": {
-        "lat": 51.807,
-        "lon": -0.188
+        "lat": 51.806,
+        "lon": -0.1835
       },
-      "confidence": "fictional"
+      "confidence": "fictional",
+      "notes": "The market town is a mile from Longbourn village in Chapter 7."
     },
     {
       "id": "hunsford",
@@ -317,19 +323,21 @@
       "chapter": 29,
       "position": {
         "lat": 51.23,
-        "lon": 0.05
+        "lon": 0.0615
       },
-      "confidence": "fictional"
+      "confidence": "fictional",
+      "notes": "Lady Catherine’s estate in Kent. The walk across the park is about half a mile in Chapter 29."
     },
     {
       "id": "london-gardiner-house",
-      "name": "Gardiners in London",
+      "name": "Gracechurch Street, London",
       "chapter": 25,
       "position": {
-        "lat": 51.514,
-        "lon": -0.149
+        "lat": 51.5122,
+        "lon": -0.0853
       },
-      "confidence": "estimated"
+      "confidence": "estimated",
+      "notes": "The Gardiners live on this real street in the City of London. The pin indicates the street rather than a particular house."
     },
     {
       "id": "brighton",
@@ -350,121 +358,225 @@
         "lon": -1.6116
       },
       "confidence": "fictional",
-      "notes": "A Derbyshire estate proxy near Chatsworth is used for Pemberley."
+      "notes": "A point near Chatsworth in Derbyshire stands in for Darcy’s fictional estate. Austen places it within five miles of Lambton."
     },
     {
       "id": "lambton",
       "name": "Lambton",
-      "chapter": 44,
+      "chapter": 42,
       "position": {
         "lat": 53.16,
         "lon": -1.58
       },
-      "confidence": "fictional"
+      "confidence": "fictional",
+      "notes": "A fictional town in Derbyshire. The Gardiners stay at an inn here."
     }
   ],
   "paths": [
     {
       "id": "longbourn-netherfield",
-      "title": "Longbourn and Netherfield visits",
-      "medium": "carriage",
+      "title": "Elizabeth walks to Netherfield",
+      "medium": "foot",
       "start": {
         "waypointId": "longbourn"
       },
       "end": {
         "waypointId": "netherfield-park"
       },
-      "chapterStart": 3,
-      "chapterEnd": 18,
-      "distanceKm": 5,
-      "distanceSource": "estimated",
-      "confidence": "fictional",
-      "notes": "Short fictional neighborhood travel for early Bennet and Bingley visits.",
+      "chapterStart": 7,
+      "chapterEnd": 7,
+      "distanceKm": 4.828032,
+      "distanceSource": "book",
+      "confidence": "book",
+      "notes": "Elizabeth walks three miles (4.8 km) to see Jane. Her sisters accompany her as far as Meryton. The line follows a possible path across the fields.",
       "points": [
         {
-          "lat": 51.822,
-          "lon": -0.198
+          "lat": 51.806,
+          "lon": -0.1835
+        },
+        {
+          "lat": 51.816,
+          "lon": -0.181
+        },
+        {
+          "lat": 51.825,
+          "lon": -0.173
         }
       ],
       "sourceRefs": [
         {
-          "chapter": 3,
-          "label": "Longbourn and Netherfield visits",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "chapter": 7,
+          "label": "Chapter VII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_VII"
+        },
+        {
+          "chapter": 18,
+          "label": "Chapter XVIII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XVIII"
         }
       ]
     },
     {
       "id": "netherfield-meryton",
-      "title": "Meryton and militia circuit",
-      "medium": "foot",
+      "title": "The riders in Meryton",
+      "medium": "horse",
       "start": {
         "waypointId": "netherfield-park"
       },
       "end": {
         "waypointId": "meryton"
       },
-      "chapterStart": 7,
-      "chapterEnd": 21,
-      "distanceKm": 4,
+      "chapterStart": 15,
+      "chapterEnd": 15,
       "distanceSource": "estimated",
-      "confidence": "fictional",
-      "notes": "The route keeps militia, shops, and assemblies close to the Meryton cluster.",
+      "confidence": "estimated",
+      "notes": "Darcy and Bingley ride into view in Meryton on their way to Longbourn. A start at Netherfield is inferred.",
       "points": [
         {
-          "lat": 51.818,
-          "lon": -0.172
+          "lat": 51.822,
+          "lon": -0.167
+        },
+        {
+          "lat": 51.815,
+          "lon": -0.174
         }
       ],
       "sourceRefs": [
         {
-          "chapter": 7,
-          "label": "Meryton and militia circuit",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "chapter": 15,
+          "label": "Chapter XV",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XV"
         }
       ]
     },
     {
-      "id": "longbourn-hunsford",
-      "title": "Elizabeth goes to Hunsford",
-      "medium": "road",
+      "id": "longbourn-meryton",
+      "title": "The walk into Meryton",
+      "medium": "foot",
       "start": {
         "waypointId": "longbourn"
       },
       "end": {
-        "waypointId": "hunsford"
+        "waypointId": "meryton"
       },
-      "chapterStart": 27,
-      "chapterEnd": 28,
-      "distanceSource": "estimated",
-      "confidence": "fictional",
-      "notes": "Longbourn and Hunsford are fictional, so the geodesic distance uses estimated anchors. Distance uses proxy coordinates for one or more fictional or estimated route anchors.",
+      "chapterStart": 21,
+      "chapterEnd": 21,
+      "distanceKm": 1.609344,
+      "distanceSource": "book",
+      "confidence": "book",
+      "notes": "The sisters walk to Meryton after breakfast. Chapter 7 sets the village of Longbourn one mile (1.6 km) from the town.",
       "points": [
         {
-          "lat": 51.68,
-          "lon": -0.18
+          "lat": 51.8068,
+          "lon": -0.195
+        }
+      ],
+      "sourceRefs": [
+        {
+          "chapter": 21,
+          "label": "Chapter XXI",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXI"
         },
         {
-          "lat": 51.5074,
-          "lon": -0.1278
+          "chapter": 7,
+          "label": "Chapter VII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_VII"
+        }
+      ]
+    },
+    {
+      "id": "longbourn-london",
+      "title": "A night in Gracechurch Street",
+      "medium": "carriage",
+      "start": {
+        "waypointId": "longbourn"
+      },
+      "end": {
+        "waypointId": "london-gardiner-house"
+      },
+      "chapterStart": 27,
+      "chapterEnd": 27,
+      "distanceKm": 38.624256,
+      "distanceSource": "book",
+      "confidence": "book",
+      "notes": "Elizabeth joins the Lucases for the journey to London. Austen gives 24 miles (38.6 km) for this stage. The pin represents the Longbourn area, since the precise point of departure is unspecified.",
+      "points": [
+        {
+          "lat": 51.718,
+          "lon": -0.202
         },
         {
-          "lat": 51.39,
-          "lon": -0.03
+          "lat": 51.637,
+          "lon": -0.161
+        },
+        {
+          "lat": 51.57,
+          "lon": -0.11
+        },
+        {
+          "lat": 51.535,
+          "lon": -0.105
         }
       ],
       "sourceRefs": [
         {
           "chapter": 27,
-          "label": "Elizabeth goes to Hunsford",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "label": "Chapter XXVII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXVII"
+        }
+      ]
+    },
+    {
+      "id": "longbourn-hunsford",
+      "title": "On to Hunsford from London",
+      "medium": "carriage",
+      "start": {
+        "waypointId": "london-gardiner-house"
+      },
+      "end": {
+        "waypointId": "hunsford"
+      },
+      "chapterStart": 28,
+      "chapterEnd": 28,
+      "distanceSource": "estimated",
+      "confidence": "estimated",
+      "notes": "The second day of the trip from Longbourn takes the party from London into Kent. In Chapter 32, nearly fifty miles refers to Charlotte’s distance from her family.",
+      "points": [
+        {
+          "lat": 51.47,
+          "lon": -0.058
+        },
+        {
+          "lat": 51.393,
+          "lon": -0.023
+        },
+        {
+          "lat": 51.313,
+          "lon": 0.041
+        }
+      ],
+      "sourceRefs": [
+        {
+          "chapter": 28,
+          "label": "Chapter XXVIII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXVIII"
+        },
+        {
+          "chapter": 27,
+          "label": "Chapter XXVII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXVII"
+        },
+        {
+          "chapter": 32,
+          "label": "Chapter XXXII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXII"
         }
       ]
     },
     {
       "id": "hunsford-rosings",
-      "title": "Hunsford to Rosings",
-      "medium": "carriage",
+      "title": "The walk through Rosings Park",
+      "medium": "foot",
       "start": {
         "waypointId": "hunsford"
       },
@@ -472,28 +584,32 @@
         "waypointId": "rosings-park"
       },
       "chapterStart": 29,
-      "chapterEnd": 33,
-      "distanceKm": 3,
-      "distanceSource": "estimated",
-      "confidence": "fictional",
-      "notes": "A nearby estate call rather than a long route.",
+      "chapterEnd": 29,
+      "distanceKm": 0.804672,
+      "distanceSource": "book",
+      "confidence": "book",
+      "notes": "The party walks about half a mile (0.8 km) across the park. The book gives an approximate length for this walk.",
       "points": [
         {
-          "lat": 51.228,
-          "lon": 0.061
+          "lat": 51.227,
+          "lon": 0.068
+        },
+        {
+          "lat": 51.229,
+          "lon": 0.066
         }
       ],
       "sourceRefs": [
         {
           "chapter": 29,
-          "label": "Hunsford to Rosings",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "label": "Chapter XXIX",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXIX"
         }
       ]
     },
     {
       "id": "longbourn-london-brighton",
-      "title": "Lydia goes to Brighton",
+      "title": "Lydia leaves for Brighton",
       "medium": "road",
       "start": {
         "waypointId": "longbourn"
@@ -504,8 +620,8 @@
       "chapterStart": 41,
       "chapterEnd": 41,
       "distanceSource": "estimated",
-      "confidence": "textual",
-      "notes": "Lydia is allowed to go to Brighton with the Forsters; this is a source-supported family route, not the later London search. Distance uses proxy coordinates for one or more fictional or estimated route anchors.",
+      "confidence": "estimated",
+      "notes": "Lydia joins the Forsters in Brighton. This coastal journey is separate from the later search in London.",
       "points": [
         {
           "lat": 51.64,
@@ -523,15 +639,15 @@
       "sourceRefs": [
         {
           "chapter": 41,
-          "label": "Lydia goes to Brighton",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "label": "Chapter XLI",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLI"
         }
       ]
     },
     {
       "id": "longbourn-pemberley",
-      "title": "Derbyshire tour to Pemberley",
-      "medium": "road",
+      "title": "The Gardiners’ tour to Pemberley",
+      "medium": "carriage",
       "start": {
         "waypointId": "longbourn"
       },
@@ -541,33 +657,46 @@
       "chapterStart": 42,
       "chapterEnd": 43,
       "distanceSource": "estimated",
-      "confidence": "fictional",
-      "notes": "The Gardiners and Elizabeth travel north to Derbyshire. Distance uses proxy coordinates for one or more fictional or estimated route anchors.",
+      "confidence": "estimated",
+      "notes": "Chapter 42 names Oxford, Blenheim, Warwick, Kenilworth and Birmingham on the way north. We join those points between approximate estate locations. The novel gives no total mileage or exact roads.",
       "points": [
         {
-          "lat": 52.05,
-          "lon": -0.45
+          "lat": 51.753,
+          "lon": -1.257
+        },
+        {
+          "lat": 51.842,
+          "lon": -1.36
+        },
+        {
+          "lat": 52.283,
+          "lon": -1.58
+        },
+        {
+          "lat": 52.35,
+          "lon": -1.59
         },
         {
           "lat": 52.48,
           "lon": -1.89
-        },
-        {
-          "lat": 52.91,
-          "lon": -1.48
         }
       ],
       "sourceRefs": [
         {
           "chapter": 42,
-          "label": "Derbyshire tour to Pemberley",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "label": "Chapter XLII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLII"
+        },
+        {
+          "chapter": 43,
+          "label": "Chapter XLIII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLIII"
         }
       ]
     },
     {
       "id": "pemberley-lambton",
-      "title": "Pemberley to Lambton",
+      "title": "Pemberley to the inn at Lambton",
       "medium": "carriage",
       "start": {
         "waypointId": "pemberley"
@@ -576,31 +705,43 @@
         "waypointId": "lambton"
       },
       "chapterStart": 43,
-      "chapterEnd": 46,
-      "distanceKm": 6,
+      "chapterEnd": 43,
       "distanceSource": "estimated",
-      "confidence": "fictional",
-      "notes": "Short local move between the Derbyshire estate and the inn village.",
+      "confidence": "estimated",
+      "notes": "Chapter 42 puts Pemberley within five miles (8 km) of Lambton. The precise length depends on where the two fictional places are drawn.",
       "points": [
         {
-          "lat": 53.178,
-          "lon": -1.596
+          "lat": 53.185,
+          "lon": -1.597
+        },
+        {
+          "lat": 53.176,
+          "lon": -1.593
+        },
+        {
+          "lat": 53.168,
+          "lon": -1.585
         }
       ],
       "sourceRefs": [
         {
           "chapter": 43,
-          "label": "Pemberley to Lambton",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "label": "Chapter XLIII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLIII"
+        },
+        {
+          "chapter": 42,
+          "label": "Chapter XLII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLII"
         }
       ]
     },
     {
       "id": "pemberley-longbourn-return",
-      "title": "Return to Longbourn",
-      "medium": "road",
+      "title": "Leaving Lambton for Longbourn",
+      "medium": "carriage",
       "start": {
-        "waypointId": "pemberley"
+        "waypointId": "lambton"
       },
       "end": {
         "waypointId": "longbourn"
@@ -608,33 +749,42 @@
       "chapterStart": 46,
       "chapterEnd": 47,
       "distanceSource": "estimated",
-      "confidence": "fictional",
-      "notes": "The final chapter unit returns the map to Hertfordshire for the resolution. Distance uses proxy coordinates for one or more fictional or estimated route anchors.",
+      "confidence": "estimated",
+      "notes": "The Gardiners leave the inn in Lambton and hurry back to Hertfordshire. The more direct road home is an estimate.",
       "points": [
         {
           "lat": 52.91,
           "lon": -1.48
         },
         {
-          "lat": 52.48,
-          "lon": -1.89
+          "lat": 52.635,
+          "lon": -1.135
         },
         {
-          "lat": 52.05,
-          "lon": -0.45
+          "lat": 52.24,
+          "lon": -0.903
+        },
+        {
+          "lat": 51.98,
+          "lon": -0.51
         }
       ],
       "sourceRefs": [
         {
           "chapter": 46,
-          "label": "Return to Longbourn",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "label": "Chapter XLVI",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLVI"
+        },
+        {
+          "chapter": 47,
+          "label": "Chapter XLVII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLVII"
         }
       ]
     },
     {
       "id": "longbourn-london-search",
-      "title": "Longbourn to London search for Lydia",
+      "title": "The search for Lydia in London",
       "medium": "road",
       "start": {
         "waypointId": "longbourn"
@@ -643,25 +793,38 @@
         "waypointId": "london-gardiner-house"
       },
       "chapterStart": 47,
-      "chapterEnd": 52,
+      "chapterEnd": 47,
       "distanceSource": "estimated",
-      "confidence": "textual",
-      "notes": "Mr. Bennet and Mr. Gardiner search from Longbourn/London after Lydia and Wickham elope. Distance uses proxy coordinates for one or more fictional or estimated route anchors.",
+      "confidence": "estimated",
+      "notes": "Mr Gardiner follows Mr Bennet to London. This later journey uses the estimated line to Gracechurch Street. The 24 miles in Chapter 27 describe a different trip.",
       "points": [
         {
-          "lat": 51.7,
-          "lon": -0.2
+          "lat": 51.718,
+          "lon": -0.202
         },
         {
-          "lat": 51.6,
-          "lon": -0.18
+          "lat": 51.637,
+          "lon": -0.161
+        },
+        {
+          "lat": 51.57,
+          "lon": -0.11
+        },
+        {
+          "lat": 51.535,
+          "lon": -0.105
         }
       ],
       "sourceRefs": [
         {
           "chapter": 47,
-          "label": "Longbourn to London search for Lydia",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "label": "Chapter XLVII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLVII"
+        },
+        {
+          "chapter": 48,
+          "label": "Chapter XLVIII",
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLVIII"
         }
       ]
     }
@@ -670,1041 +833,989 @@
     {
       "chapter": 1,
       "movement": "stationary",
-      "anchor": "Longbourn and Netherfield setup",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter I is reviewed against the Longbourn and Netherfield setup source-unit range."
+        "News of the lease at Netherfield Park reaches the Bennets at home."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter I.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 1,
           "label": "Chapter I",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#page_1"
         }
       ]
     },
     {
       "chapter": 2,
       "movement": "stationary",
-      "anchor": "Longbourn and Netherfield setup",
+      "anchor": "Longbourn and Netherfield",
       "locationFacts": [
-        "Chapter II is reviewed against the Longbourn and Netherfield setup source-unit range."
+        "Mr Bennet has already called on the new tenant. His visit opens the way for the two households to meet."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter II.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 2,
           "label": "Chapter II",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_II"
         }
       ]
     },
     {
       "chapter": 3,
-      "movement": "surface",
-      "anchor": "Longbourn and Netherfield setup",
+      "movement": "stationary",
+      "anchor": "The local assembly",
       "locationFacts": [
-        "Chapter III is reviewed against the Longbourn and Netherfield setup source-unit range."
+        "A public dance brings the Netherfield party into the Bennets’ social circle."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-netherfield."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and Netherfield setup.",
-      "segmentIds": [
-        "longbourn-netherfield"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 3,
           "label": "Chapter III",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_III"
         }
       ]
     },
     {
       "chapter": 4,
-      "movement": "surface",
-      "anchor": "Longbourn and Netherfield setup",
+      "movement": "stationary",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter IV is reviewed against the Longbourn and Netherfield setup source-unit range."
+        "Jane and Elizabeth compare impressions of their new neighbours after the assembly."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-netherfield."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and Netherfield setup.",
-      "segmentIds": [
-        "longbourn-netherfield"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 4,
           "label": "Chapter IV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_IV"
         }
       ]
     },
     {
       "chapter": 5,
-      "movement": "surface",
-      "anchor": "Longbourn and Netherfield setup",
+      "movement": "stationary",
+      "anchor": "Lucas Lodge",
       "locationFacts": [
-        "Chapter V is reviewed against the Longbourn and Netherfield setup source-unit range."
+        "The Lucases live a short walk from Longbourn, about a mile from Meryton."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-netherfield."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and Netherfield setup.",
-      "segmentIds": [
-        "longbourn-netherfield"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 5,
           "label": "Chapter V",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_V"
         }
       ]
     },
     {
       "chapter": 6,
-      "movement": "surface",
-      "anchor": "Longbourn and Netherfield setup",
+      "movement": "stationary",
+      "anchor": "Longbourn, Netherfield and Lucas Lodge",
       "locationFacts": [
-        "Chapter VI is reviewed against the Longbourn and Netherfield setup source-unit range."
+        "Visits between the households lead to an evening at Lucas Lodge."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-netherfield."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and Netherfield setup.",
-      "segmentIds": [
-        "longbourn-netherfield"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 6,
           "label": "Chapter VI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_VI"
         }
       ]
     },
     {
       "chapter": 7,
       "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "anchor": "Longbourn to Netherfield",
       "locationFacts": [
-        "Chapter VII is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Meryton is one mile from Longbourn village. Elizabeth continues across the fields to Netherfield, three miles from home, to care for Jane."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "Elizabeth walks three miles (4.8 km) to see Jane. Her sisters accompany her as far as Meryton. The line follows a possible path across the fields."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
+        "longbourn-netherfield"
       ],
-      "confidence": "fictional",
+      "confidence": "book",
       "sourceRefs": [
         {
           "chapter": 7,
           "label": "Chapter VII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_VII"
         }
       ]
     },
     {
       "chapter": 8,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "Netherfield Park",
       "locationFacts": [
-        "Chapter VIII is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "The mud on Elizabeth’s clothes makes her walk the subject of conversation at dinner."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 8,
           "label": "Chapter VIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_VIII"
         }
       ]
     },
     {
       "chapter": 9,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "Netherfield Park",
       "locationFacts": [
-        "Chapter IX is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Mrs Bennet arrives with her younger daughters to see Jane. They return home without the patient."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 9,
           "label": "Chapter IX",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_IX"
         }
       ]
     },
     {
       "chapter": 10,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "Netherfield Park",
       "locationFacts": [
-        "Chapter X is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "A turn in the grounds offers Elizabeth a way out of the group’s conversation."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 10,
           "label": "Chapter X",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_X"
         }
       ]
     },
     {
       "chapter": 11,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "The drawing room at Netherfield",
       "locationFacts": [
-        "Chapter XI is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Jane can finally come downstairs. Elizabeth and Caroline walk round the room as Darcy watches."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 11,
           "label": "Chapter XI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XI"
         }
       ]
     },
     {
       "chapter": 12,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "From Netherfield to Longbourn",
       "locationFacts": [
-        "Chapter XII is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Bingley lends his carriage so the sisters can return home."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 12,
           "label": "Chapter XII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XII"
         }
       ]
     },
     {
       "chapter": 13,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XIII is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Mr Collins arrives from Kent to visit the estate he expects to inherit."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 13,
           "label": "Chapter XIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XIII"
         }
       ]
     },
     {
       "chapter": 14,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XIV is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "The grandeur of Rosings enters the conversation long before Elizabeth sees it."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 14,
           "label": "Chapter XIV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XIV"
         }
       ]
     },
     {
       "chapter": 15,
       "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "anchor": "Meryton High Street",
       "locationFacts": [
-        "Chapter XV is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "The Bennet sisters meet Wickham in town as Bingley and Darcy ride towards Longbourn."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "Darcy and Bingley ride into view in Meryton on their way to Longbourn. A start at Netherfield is inferred."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
-        "longbourn-netherfield",
         "netherfield-meryton"
       ],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 15,
           "label": "Chapter XV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XV"
         }
       ]
     },
     {
       "chapter": 16,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "The Phillipses’ house in Meryton",
       "locationFacts": [
-        "Chapter XVI is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Elizabeth hears Wickham’s account at an evening gathering before the carriage returns to Longbourn."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 16,
           "label": "Chapter XVI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XVI"
         }
       ]
     },
     {
       "chapter": 17,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XVII is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Rain prevents the usual walks to Meryton while the family waits for the Netherfield ball."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 17,
           "label": "Chapter XVII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XVII"
         }
       ]
     },
     {
       "chapter": 18,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "The ball at Netherfield",
       "locationFacts": [
-        "Chapter XVIII is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Mrs Bennet sees an advantage in Jane living only three miles from her family."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-netherfield, netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "longbourn-netherfield",
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 18,
           "label": "Chapter XVIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XVIII"
         }
       ]
     },
     {
       "chapter": 19,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XIX is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "A conversation after breakfast raises the possibility of Elizabeth living in Kent."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 19,
           "label": "Chapter XIX",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XIX"
         }
       ]
     },
     {
       "chapter": 20,
-      "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "movement": "stationary",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XX is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "The dispute over Mr Collins’s proposal moves between the breakfast room and Mr Bennet’s library."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: netherfield-meryton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
-      "segmentIds": [
-        "netherfield-meryton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 20,
           "label": "Chapter XX",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XX"
         }
       ]
     },
     {
       "chapter": 21,
       "movement": "surface",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "anchor": "Longbourn to Meryton",
       "locationFacts": [
-        "Chapter XXI is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "The sisters go into town for news of Wickham. Caroline’s letter places the Netherfield party on its way to London."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: netherfield-meryton."
+        "The sisters walk to Meryton after breakfast. Chapter 7 sets the village of Longbourn one mile (1.6 km) from the town."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Meryton, Netherfield, and Longbourn.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
-        "netherfield-meryton"
+        "longbourn-meryton"
       ],
-      "confidence": "fictional",
+      "confidence": "book",
       "sourceRefs": [
         {
           "chapter": 21,
           "label": "Chapter XXI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXI"
         }
       ]
     },
     {
       "chapter": 22,
       "movement": "stationary",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "anchor": "Lucas Lodge",
       "locationFacts": [
-        "Chapter XXII is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Charlotte intercepts Mr Collins on the grounds of her family home."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXII.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 22,
           "label": "Chapter XXII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXII"
         }
       ]
     },
     {
       "chapter": 23,
       "movement": "stationary",
-      "anchor": "Meryton, Netherfield, and Longbourn",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XXIII is reviewed against the Meryton, Netherfield, and Longbourn source-unit range."
+        "Sir William visits to announce Charlotte’s engagement. Her future home will be at Hunsford."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXIII.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 23,
           "label": "Chapter XXIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXIII"
         }
       ]
     },
     {
       "chapter": 24,
       "movement": "stationary",
-      "anchor": "Longbourn and London family correspondence",
+      "anchor": "Longbourn and London",
       "locationFacts": [
-        "Chapter XXIV is reviewed against the Longbourn and London family correspondence source-unit range."
+        "News from London confirms the Netherfield party’s long absence."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXIV.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 24,
           "label": "Chapter XXIV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXIV"
         }
       ]
     },
     {
       "chapter": 25,
       "movement": "stationary",
-      "anchor": "Longbourn and London family correspondence",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XXV is reviewed against the Longbourn and London family correspondence source-unit range."
+        "The Gardiners arrive for Christmas and invite Jane to stay with them in London."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXV.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 25,
           "label": "Chapter XXV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXV"
         }
       ]
     },
     {
       "chapter": 26,
       "movement": "stationary",
-      "anchor": "Longbourn and London family correspondence",
+      "anchor": "Gracechurch Street, London",
       "locationFacts": [
-        "Chapter XXVI is reviewed against the Longbourn and London family correspondence source-unit range."
+        "Jane writes home about visits in London and the distance between her aunt’s neighbourhood and her friends."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXVI.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 26,
           "label": "Chapter XXVI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXVI"
         }
       ]
     },
     {
       "chapter": 27,
       "movement": "surface",
-      "anchor": "Hunsford and Rosings in Kent",
+      "anchor": "Hertfordshire to Gracechurch Street",
       "locationFacts": [
-        "Chapter XXVII is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "Elizabeth travels with Sir William and Maria Lucas. The 24-mile stage ends at the Gardiners’ house by noon."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-hunsford."
+        "Elizabeth joins the Lucases for the journey to London. Austen gives 24 miles (38.6 km) for this stage. The pin represents the Longbourn area, since the precise point of departure is unspecified."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Hunsford and Rosings in Kent.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
-        "longbourn-hunsford"
+        "longbourn-london"
       ],
-      "confidence": "fictional",
+      "confidence": "book",
       "sourceRefs": [
         {
           "chapter": 27,
           "label": "Chapter XXVII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXVII"
         }
       ]
     },
     {
       "chapter": 28,
       "movement": "surface",
-      "anchor": "Hunsford and Rosings in Kent",
+      "anchor": "London to Hunsford",
       "locationFacts": [
-        "Chapter XXVIII is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "The party leaves the high road for a lane beside Rosings Park. The parsonage comes into view."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-hunsford."
+        "The second day of the trip from Longbourn takes the party from London into Kent. In Chapter 32, nearly fifty miles refers to Charlotte’s distance from her family."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Hunsford and Rosings in Kent.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
         "longbourn-hunsford"
       ],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 28,
           "label": "Chapter XXVIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXVIII"
         }
       ]
     },
     {
       "chapter": 29,
       "movement": "surface",
-      "anchor": "Hunsford and Rosings in Kent",
+      "anchor": "Hunsford to Rosings",
       "locationFacts": [
-        "Chapter XXIX is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "The guests walk about half a mile across the park to dine with Lady Catherine."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: hunsford-rosings."
+        "The party walks about half a mile (0.8 km) across the park. The book gives an approximate length for this walk."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Hunsford and Rosings in Kent.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
         "hunsford-rosings"
       ],
-      "confidence": "fictional",
+      "confidence": "book",
       "sourceRefs": [
         {
           "chapter": 29,
           "label": "Chapter XXIX",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXIX"
         }
       ]
     },
     {
       "chapter": 30,
-      "movement": "surface",
-      "anchor": "Hunsford and Rosings in Kent",
+      "movement": "stationary",
+      "anchor": "Hunsford and Rosings",
       "locationFacts": [
-        "Chapter XXX is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "Elizabeth finds a sheltered path for solitary walks. The arrival of two visitors changes the routine."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: hunsford-rosings."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Hunsford and Rosings in Kent.",
-      "segmentIds": [
-        "hunsford-rosings"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 30,
           "label": "Chapter XXX",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXX"
         }
       ]
     },
     {
       "chapter": 31,
-      "movement": "surface",
-      "anchor": "Hunsford and Rosings in Kent",
+      "movement": "stationary",
+      "anchor": "Rosings Park",
       "locationFacts": [
-        "Chapter XXXI is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "Elizabeth plays the piano at Rosings. Lady Catherine’s carriage is ready for the return."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: hunsford-rosings."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Hunsford and Rosings in Kent.",
-      "segmentIds": [
-        "hunsford-rosings"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 31,
           "label": "Chapter XXXI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXI"
         }
       ]
     },
     {
       "chapter": 32,
-      "movement": "surface",
-      "anchor": "Hunsford and Rosings in Kent",
+      "movement": "stationary",
+      "anchor": "Hunsford Parsonage",
       "locationFacts": [
-        "Chapter XXXII is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "Elizabeth and Darcy debate whether nearly fifty miles puts Charlotte close to her family. The comparison concerns the two households."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: hunsford-rosings."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Hunsford and Rosings in Kent.",
-      "segmentIds": [
-        "hunsford-rosings"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 32,
           "label": "Chapter XXXII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXII"
         }
       ]
     },
     {
       "chapter": 33,
-      "movement": "surface",
-      "anchor": "Hunsford and Rosings in Kent",
+      "movement": "stationary",
+      "anchor": "The walks at Rosings",
       "locationFacts": [
-        "Chapter XXXIII is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "Elizabeth encounters Colonel Fitzwilliam during a walk through the park."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: hunsford-rosings."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Hunsford and Rosings in Kent.",
-      "segmentIds": [
-        "hunsford-rosings"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 33,
           "label": "Chapter XXXIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXIII"
         }
       ]
     },
     {
       "chapter": 34,
       "movement": "stationary",
-      "anchor": "Hunsford and Rosings in Kent",
+      "anchor": "Hunsford Parsonage",
       "locationFacts": [
-        "Chapter XXXIV is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "Elizabeth stays behind when the others visit Rosings. Darcy comes to the parsonage."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXXIV.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 34,
           "label": "Chapter XXXIV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXIV"
         }
       ]
     },
     {
       "chapter": 35,
       "movement": "stationary",
-      "anchor": "Hunsford and Rosings in Kent",
+      "anchor": "The lane beside Rosings",
       "locationFacts": [
-        "Chapter XXXV is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "A morning walk takes Elizabeth towards a gate where Darcy hands her a letter."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXXV.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 35,
           "label": "Chapter XXXV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXV"
         }
       ]
     },
     {
       "chapter": 36,
       "movement": "stationary",
-      "anchor": "Hunsford and Rosings in Kent",
+      "anchor": "The lanes near Hunsford",
       "locationFacts": [
-        "Chapter XXXVI is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "Elizabeth rereads the letter while walking and returns to the parsonage."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXXVI.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 36,
           "label": "Chapter XXXVI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXVI"
         }
       ]
     },
     {
       "chapter": 37,
       "movement": "stationary",
-      "anchor": "Hunsford and Rosings in Kent",
+      "anchor": "Hunsford and Rosings",
       "locationFacts": [
-        "Chapter XXXVII is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "Darcy and Colonel Fitzwilliam leave Kent. Elizabeth prepares to leave as well."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXXVII.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 37,
           "label": "Chapter XXXVII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXVII"
         }
       ]
     },
     {
       "chapter": 38,
       "movement": "stationary",
-      "anchor": "Hunsford and Rosings in Kent",
+      "anchor": "Hunsford to London",
       "locationFacts": [
-        "Chapter XXXVIII is reviewed against the Hunsford and Rosings in Kent source-unit range."
+        "Elizabeth and Maria take leave of the Collinses and reach the Gardiners’ house."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXXVIII.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 38,
           "label": "Chapter XXXVIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXVIII"
         }
       ]
     },
     {
       "chapter": 39,
       "movement": "stationary",
-      "anchor": "Longbourn and Brighton",
+      "anchor": "Gracechurch Street to Longbourn",
       "locationFacts": [
-        "Chapter XXXIX is reviewed against the Longbourn and Brighton source-unit range."
+        "The homeward party meets Kitty and Lydia at an inn before the crowded ride home."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XXXIX.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 39,
           "label": "Chapter XXXIX",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XXXIX"
         }
       ]
     },
     {
       "chapter": 40,
       "movement": "stationary",
-      "anchor": "Longbourn and Brighton",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XL is reviewed against the Longbourn and Brighton source-unit range."
+        "Elizabeth tells Jane what happened in Kent. The sisters decide what to reveal about Wickham."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter XL.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 40,
           "label": "Chapter XL",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XL"
         }
       ]
     },
     {
       "chapter": 41,
       "movement": "surface",
-      "anchor": "Longbourn and Brighton",
+      "anchor": "Longbourn to Brighton",
       "locationFacts": [
-        "Chapter XLI is reviewed against the Longbourn and Brighton source-unit range."
+        "Lydia receives an invitation to join the Forsters at the seaside as the regiment leaves the area."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-london-brighton."
+        "Lydia joins the Forsters in Brighton. This coastal journey is separate from the later search in London."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and Brighton.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
         "longbourn-london-brighton"
       ],
@@ -1713,156 +1824,153 @@
         {
           "chapter": 41,
           "label": "Chapter XLI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLI"
         }
       ]
     },
     {
       "chapter": 42,
       "movement": "surface",
-      "anchor": "Derbyshire, Pemberley, and Lambton",
+      "anchor": "Hertfordshire to Derbyshire",
       "locationFacts": [
-        "Chapter XLII is reviewed against the Derbyshire, Pemberley, and Lambton source-unit range."
+        "The Gardiners shorten their northern tour. Oxford, Blenheim, Warwick, Kenilworth and Birmingham precede the decision to visit Pemberley, within five miles of Lambton."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-pemberley."
+        "Chapter 42 names Oxford, Blenheim, Warwick, Kenilworth and Birmingham on the way north. We join those points between approximate estate locations. The novel gives no total mileage or exact roads."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Derbyshire, Pemberley, and Lambton.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
         "longbourn-pemberley"
       ],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 42,
           "label": "Chapter XLII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLII"
         }
       ]
     },
     {
       "chapter": 43,
       "movement": "surface",
-      "anchor": "Derbyshire, Pemberley, and Lambton",
+      "anchor": "Pemberley and Lambton",
       "locationFacts": [
-        "Chapter XLIII is reviewed against the Derbyshire, Pemberley, and Lambton source-unit range."
+        "The carriage climbs through woodland before the house appears below. The Gardiners continue to their inn at Lambton."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: longbourn-pemberley, pemberley-lambton."
+        "Chapter 42 names Oxford, Blenheim, Warwick, Kenilworth and Birmingham on the way north. We join those points between approximate estate locations. The novel gives no total mileage or exact roads.",
+        "Chapter 42 puts Pemberley within five miles (8 km) of Lambton. The precise length depends on where the two fictional places are drawn."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The local rise is described without a measured height."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Derbyshire, Pemberley, and Lambton.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
         "longbourn-pemberley",
         "pemberley-lambton"
       ],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 43,
           "label": "Chapter XLIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLIII"
         }
       ]
     },
     {
       "chapter": 44,
-      "movement": "surface",
-      "anchor": "Derbyshire, Pemberley, and Lambton",
+      "movement": "stationary",
+      "anchor": "The inn at Lambton",
       "locationFacts": [
-        "Chapter XLIV is reviewed against the Derbyshire, Pemberley, and Lambton source-unit range."
+        "Darcy brings his sister to visit Elizabeth at the inn. Bingley joins them there."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: pemberley-lambton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Derbyshire, Pemberley, and Lambton.",
-      "segmentIds": [
-        "pemberley-lambton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 44,
           "label": "Chapter XLIV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLIV"
         }
       ]
     },
     {
       "chapter": 45,
-      "movement": "surface",
-      "anchor": "Derbyshire, Pemberley, and Lambton",
+      "movement": "stationary",
+      "anchor": "Pemberley",
       "locationFacts": [
-        "Chapter XLV is reviewed against the Derbyshire, Pemberley, and Lambton source-unit range."
+        "Elizabeth and her aunt return to the estate to call on Georgiana."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: pemberley-lambton."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Derbyshire, Pemberley, and Lambton.",
-      "segmentIds": [
-        "pemberley-lambton"
-      ],
-      "confidence": "fictional",
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 45,
           "label": "Chapter XLV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLV"
         }
       ]
     },
     {
       "chapter": 46,
-      "movement": "surface",
-      "anchor": "Derbyshire, Pemberley, and Lambton",
+      "movement": "return",
+      "anchor": "Lambton to Hertfordshire",
       "locationFacts": [
-        "Chapter XLVI is reviewed against the Derbyshire, Pemberley, and Lambton source-unit range."
+        "Letters from Jane cut the tour short. The Gardiners settle the inn bill and set off with Elizabeth."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: pemberley-lambton, pemberley-longbourn-return."
+        "The Gardiners leave the inn in Lambton and hurry back to Hertfordshire. The more direct road home is an estimate."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Derbyshire, Pemberley, and Lambton.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
-        "pemberley-lambton",
         "pemberley-longbourn-return"
       ],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 46,
           "label": "Chapter XLVI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLVI"
         }
       ]
     },
     {
       "chapter": 47,
-      "movement": "surface",
-      "anchor": "Longbourn and London search",
+      "movement": "return",
+      "anchor": "Longbourn and London",
       "locationFacts": [
-        "Chapter XLVII is reviewed against the Longbourn and London search source-unit range."
+        "The party reaches Longbourn. Mr Gardiner follows Mr Bennet to London to help with the search."
       ],
       "deltaFacts": [
-        "Mapped segments active for this source unit: pemberley-longbourn-return, longbourn-london-search."
+        "The Gardiners leave the inn in Lambton and hurry back to Hertfordshire. The more direct road home is an estimate.",
+        "Mr Gardiner follows Mr Bennet to London. This later journey uses the estimated line to Gracechurch Street. The 24 miles in Chapter 27 describe a different trip."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and London search.",
+      "xyzEstimate": "Displacement uses approximate locations for fictional places.",
       "segmentIds": [
         "pemberley-longbourn-return",
         "longbourn-london-search"
@@ -1872,353 +1980,343 @@
         {
           "chapter": 47,
           "label": "Chapter XLVII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLVII"
         }
       ]
     },
     {
       "chapter": 48,
-      "movement": "surface",
-      "anchor": "Longbourn and London search",
+      "movement": "stationary",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XLVIII is reviewed against the Longbourn and London search source-unit range."
+        "News travels by post from London before Mr Bennet comes home."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-london-search."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and London search.",
-      "segmentIds": [
-        "longbourn-london-search"
-      ],
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 48,
           "label": "Chapter XLVIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLVIII"
         }
       ]
     },
     {
       "chapter": 49,
-      "movement": "surface",
-      "anchor": "Longbourn and London search",
+      "movement": "stationary",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter XLIX is reviewed against the Longbourn and London search source-unit range."
+        "A letter from Gracechurch Street finally brings word of the missing couple."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-london-search."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and London search.",
-      "segmentIds": [
-        "longbourn-london-search"
-      ],
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 49,
           "label": "Chapter XLIX",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_XLIX"
         }
       ]
     },
     {
       "chapter": 50,
-      "movement": "surface",
-      "anchor": "Longbourn and London search",
+      "movement": "stationary",
+      "anchor": "Longbourn and Newcastle",
       "locationFacts": [
-        "Chapter L is reviewed against the Longbourn and London search source-unit range."
+        "The family learns that Lydia and Wickham will settle in the north, far from the visits Mrs Bennet imagined."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-london-search."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and London search.",
-      "segmentIds": [
-        "longbourn-london-search"
-      ],
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 50,
           "label": "Chapter L",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_L"
         }
       ]
     },
     {
       "chapter": 51,
-      "movement": "surface",
-      "anchor": "Longbourn and London search",
+      "movement": "stationary",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter LI is reviewed against the Longbourn and London search source-unit range."
+        "The newlyweds stop at Longbourn before travelling north. Lydia describes her wedding in London."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-london-search."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and London search.",
-      "segmentIds": [
-        "longbourn-london-search"
-      ],
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 51,
           "label": "Chapter LI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LI"
         }
       ]
     },
     {
       "chapter": 52,
-      "movement": "surface",
-      "anchor": "Longbourn and London search",
+      "movement": "stationary",
+      "anchor": "Longbourn and London",
       "locationFacts": [
-        "Chapter LII is reviewed against the Longbourn and London search source-unit range."
+        "Mrs Gardiner’s letter retraces the search through London and Darcy’s part in the arrangements."
       ],
       "deltaFacts": [
-        "Mapped segment active for this source unit: longbourn-london-search."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "Route geometry comes from the active segment endpoint and control-point set for Longbourn and London search.",
-      "segmentIds": [
-        "longbourn-london-search"
-      ],
+      "xyzEstimate": "No new displacement is included in the route total.",
+      "segmentIds": [],
       "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 52,
           "label": "Chapter LII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LII"
         }
       ]
     },
     {
       "chapter": 53,
       "movement": "stationary",
-      "anchor": "Longbourn resolution",
+      "anchor": "Netherfield and Longbourn",
       "locationFacts": [
-        "Chapter LIII is reviewed against the Longbourn resolution source-unit range."
+        "Bingley returns to Netherfield and calls on the Bennets with Darcy."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter LIII.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 53,
           "label": "Chapter LIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LIII"
         }
       ]
     },
     {
       "chapter": 54,
       "movement": "stationary",
-      "anchor": "Longbourn resolution",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter LIV is reviewed against the Longbourn resolution source-unit range."
+        "A dinner at the Bennets’ house places Jane near Bingley but leaves Elizabeth far from Darcy."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter LIV.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 54,
           "label": "Chapter LIV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LIV"
         }
       ]
     },
     {
       "chapter": 55,
       "movement": "stationary",
-      "anchor": "Longbourn resolution",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter LV is reviewed against the Longbourn resolution source-unit range."
+        "Bingley’s repeated visits from Netherfield give him a chance to speak to Jane alone."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter LV.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 55,
           "label": "Chapter LV",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LV"
         }
       ]
     },
     {
       "chapter": 56,
       "movement": "stationary",
-      "anchor": "Longbourn resolution",
+      "anchor": "The grounds at Longbourn",
       "locationFacts": [
-        "Chapter LVI is reviewed against the Longbourn resolution source-unit range."
+        "Lady Catherine arrives by carriage and draws Elizabeth outside for a private conversation."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter LVI.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 56,
           "label": "Chapter LVI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LVI"
         }
       ]
     },
     {
       "chapter": 57,
       "movement": "stationary",
-      "anchor": "Longbourn resolution",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter LVII is reviewed against the Longbourn resolution source-unit range."
+        "News from Kent reaches Mr Bennet in a letter from Mr Collins."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter LVII.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 57,
           "label": "Chapter LVII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LVII"
         }
       ]
     },
     {
       "chapter": 58,
       "movement": "stationary",
-      "anchor": "Longbourn resolution",
+      "anchor": "The lanes near Longbourn",
       "locationFacts": [
-        "Chapter LVIII is reviewed against the Longbourn resolution source-unit range."
+        "Elizabeth and Darcy walk several miles together. The text gives no precise route."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter LVIII.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 58,
           "label": "Chapter LVIII",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LVIII"
         }
       ]
     },
     {
       "chapter": 59,
       "movement": "stationary",
-      "anchor": "Longbourn resolution",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter LIX is reviewed against the Longbourn resolution source-unit range."
+        "The length of the walk attracts notice when Elizabeth returns home."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter LIX.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 59,
           "label": "Chapter LIX",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LIX"
         }
       ]
     },
     {
       "chapter": 60,
       "movement": "stationary",
-      "anchor": "Longbourn resolution",
+      "anchor": "Longbourn",
       "locationFacts": [
-        "Chapter LX is reviewed against the Longbourn resolution source-unit range."
+        "Letters carry the news of the engagement to friends and family in other households."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter LX.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 60,
           "label": "Chapter LX",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LX"
         }
       ]
     },
     {
       "chapter": 61,
       "movement": "stationary",
-      "anchor": "Longbourn resolution",
+      "anchor": "Pemberley and the Bingleys’ new home",
       "locationFacts": [
-        "Chapter LXI is reviewed against the Longbourn resolution source-unit range."
+        "The Bingleys eventually leave Netherfield. Their new home lies within thirty miles of Pemberley."
       ],
       "deltaFacts": [
-        "No new mapped displacement is assigned to this source unit."
+        "No separate journey is added to the map for this chapter."
       ],
       "slopeFacts": [
-        "Surface or contextual geography; no depth movement is modeled."
+        "The map measures travel at the surface."
       ],
-      "xyzEstimate": "No XYZ route delta is modeled for Chapter LXI.",
+      "xyzEstimate": "No new displacement is included in the route total.",
       "segmentIds": [],
-      "confidence": "fictional",
+      "confidence": "textual",
       "sourceRefs": [
         {
           "chapter": 61,
           "label": "Chapter LXI",
-          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm"
+          "url": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm#CHAPTER_LXI"
         }
       ]
     }

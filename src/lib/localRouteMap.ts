@@ -92,6 +92,8 @@ function shouldLabelWaypoint(
   activeWaypointIds: Set<string>,
   mode: Exclude<RouteViewportMode, 'global'>,
 ) {
+  if (visibleWaypointIds.size <= 2) return true
+
   if (mode === 'city') {
     return (
       visibleWaypointIds.size <= 4 ||

@@ -34,6 +34,7 @@ const CITY_EXTENT_KM = 80
 const COUNTRY_EXTENT_KM = 350
 const LOCAL_SURFACE_OFFSET = 0.045
 const MAPLIBRE_REGIONAL_BOOK_IDS = new Set([
+  'harry-potter-and-the-philosophers-stone',
   'genesis-abraham',
   'genesis-jacob',
   'genesis-joseph',
