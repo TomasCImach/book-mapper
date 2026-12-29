@@ -26,7 +26,7 @@ describe('sitemap automation', () => {
     const books = readBooks()
     const routes = getSitemapRoutes(books)
     const expectedRouteCount =
-      7 +
+      8 +
       books.reduce((total, book) => total + 2 + book.chapters.length, 0) +
       new Set(books.map((book) => book.author)).size +
       collectLocationIds(books).length
@@ -38,6 +38,10 @@ describe('sitemap automation', () => {
     expect(routes).toContain('/authors/')
     expect(routes).toContain('/locations/')
     expect(routes).toContain('/trending/')
+    expect(routes).toContain('/titles/harry-potter-and-the-philosophers-stone/filming-locations-2026/')
+    for (const slug of ['privet-drive', 'hogsmeade-station', 'hut-on-the-rock']) {
+      expect(routes.filter((r) => r === `/locations/${slug}/`)).toHaveLength(1)
+    }
     expect(routes).toContain('/titles/harry-potter-and-the-philosophers-stone/hogwarts-express/')
     expect(routes).toContain('/titles/pride-and-prejudice/filming-locations-2026/')
     expect(routes).toContain('/titles/twenty-thousand-leagues-under-the-sea/')

@@ -40,16 +40,28 @@ export function GuideMap({ page, entry, select, novel, setNovel }: GuideMapProps
     trackEvent('map_layer_selected', { guide: page, layer: value ? 'novel' : 'filming' })
   }
 
-  const title = entry.estate ? (novel ? entry.label : entry.estate.name) : entry.label
-  const legend = entry.estate
-    ? (novel ? 'Approximate settings' : 'Real filming locations')
-    : entry.id === 'first-year' ? 'Story overview' : 'Illustrative route'
+  const site = entry.site
+  const title = site ? (novel && site.setting ? site.setting.name : site.name)
+    : entry.estate && !novel ? entry.estate.name : entry.label
+  let legend = entry.id === 'first-year' ? 'Story overview' : 'Illustrative route'
+  if (entry.rail) legend = 'Railway · approximate'
+  if (entry.estate) legend = novel ? 'Approximate settings' : 'Real filming locations'
+  if (site) {
+    legend = site.fictional ? 'Fictional · approximate' : entry.detail + ' · filming area'
+    if (novel) legend = 'Book settings · approximate'
+  }
   return (
     <figure className="guide-figure">
-      {entry.estate && (
+      {page === 'express' && (
+        <div className="guide-switch" role="group" aria-label="Compare train routes">
+          <button type="button" aria-pressed={!entry.rail} onClick={() => select('rail-route')}>Book route</button>
+          <button type="button" aria-pressed={Boolean(entry.rail)} onClick={() => select('scotland')}>Real train · Scotland</button>
+        </div>
+      )}
+      {(entry.estate || site?.setting) && (
         <div className="guide-switch" role="group" aria-label="Compare settings">
-          <button type="button" aria-pressed={!novel} onClick={() => showNovel(false)}>Netflix 2026</button>
-          <button type="button" aria-pressed={novel} onClick={() => showNovel(true)}>Austen’s novel</button>
+          <button type="button" aria-pressed={!novel} onClick={() => showNovel(false)}>{site ? 'HBO 2026' : 'Netflix 2026'}</button>
+          <button type="button" aria-pressed={novel} onClick={() => showNovel(true)}>{site ? 'Book settings' : 'Austen’s novel'}</button>
         </div>
       )}
       <div className="guide-chart" data-zoomed={zoom > 1}

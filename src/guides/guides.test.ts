@@ -18,7 +18,7 @@ describe('literary guides', () => {
       expect(getGuideKey(paths[key])).toBe(key)
       expect(getGuideKey(paths[key].slice(0, -1))).toBe(key)
     }
-    for (const key of ['filming', 'express', 'trending'] as const) {
+    for (const key of ['filming', 'express', 'hbo', 'trending'] as const) {
       expect(isMapCapableRoute(classifyPageRoute(paths[key]))).toBe(false)
       expect(resolveDeepLinkSelection(paths[key], '')).toBeNull()
     }
@@ -49,6 +49,57 @@ describe('literary guides', () => {
     expect(route?.mode).toBe('country')
     expect(route?.selectedSegment?.id).toBe(outbound.id)
     expect(route?.routeFeatures.features.some((f) => f.properties.segmentId === inbound.id)).toBe(false)
+  })
+
+  it('matches every HBO marker to a story setting across both premiere episodes', () => {
+    const { entries } = stories.hbo
+    expect(entries.map((entry) => entry.detail)).toEqual([
+      'Episode 1', 'Episode 1', 'Episode 1', 'Episode 2', 'Episode 2',
+    ])
+    expect(classifyPageRoute(paths.hbo)).toEqual({ kind: 'guide', guide: 'hbo', bookId: potterId })
+    for (const entry of entries) {
+      expect(entry.site?.setting?.position).not.toEqual(entry.site?.position)
+      expect(entry.sources?.[0].url).toMatch(/^https:/)
+      for (const novel of [false, true]) {
+        const chart = buildChart('hbo', entry, novel)
+        expect(chart.labels.filter((l) => l.key).map((l) => l.key)).toEqual(entries.map((e) => e.id))
+        expect(chart.labels.find((l) => l.active)?.text).toBe(novel ? entry.site?.setting?.name : entry.site?.name)
+        expect(chart.lines).toEqual([])
+      }
+    }
+  })
+
+  it('preserves chapter access from the three location guides and their distinct real and fictional sites', () => {
+    const pages = guidePages('https://www.mappedfiction.com')
+    for (const [key, chapter] of [['privet', 1], ['hogsmeade', 6], ['hut', 3]] as const) {
+      expect(resolveDeepLinkSelection(paths[key], '')).toEqual({ bookId: potterId, chapter })
+      const { entries } = stories[key]
+      const fictional = entries.filter((e) => e.site?.fictional)
+      expect(fictional).toHaveLength(1)
+      expect(fictional[0].site?.position).toEqual(waypoint(stories.potter.book, paths[key].split('/')[2]).position)
+      for (const entry of entries) {
+        const chart = buildChart(key, entry, false)
+        expect(chart.labels.filter((l) => l.key)).toHaveLength(entries.length)
+        expect(chart.labels.find((l) => l.active)?.text).toBe(entry.site?.name)
+      }
+      const html = pages.find((p) => p.route === paths[key])!.guideHtml
+      expect(html).toContain(paths.hbo)
+      expect(html).toContain('?book=' + potterId + '&amp;chapter=' + chapter)
+      expect(pages.find((p) => p.route === paths.hbo)!.guideHtml).toContain(paths[key])
+    }
+    expect(pages.find((p) => p.route === paths.trending)!.guideHtml).toContain(paths.hbo)
+  })
+
+  it('keeps the Scottish railway trace separate from the novel and labels the viaduct', () => {
+    const entry = stories.express.entries.find((item) => item.id === 'scotland')!
+    expect(entry.paths).toEqual([])
+    expect(entry.rail!.length).toBeGreaterThan(15)
+    expect(entry.sources?.[0].url).toContain('westcoastrailways.co.uk')
+    const chart = buildChart('express', entry, false)
+    expect(chart.labels.slice(0, chart.stopCount).map((l) => l.text))
+      .toEqual(['Fort William', 'Glenfinnan Viaduct', 'Arisaig', 'Mallaig'])
+    expect(chart.lines.map((line) => line.id)).toEqual(['scotland'])
+    expect(stories.express.book.paths.some((path) => path.id === 'scotland')).toBe(false)
   })
 
   it('uses Austen’s own distances for four walks or journeys and marks the tour as estimated', () => {

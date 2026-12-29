@@ -19,7 +19,7 @@ initializeLinkTracking()
 const appRoot = document.getElementById('app-root')
 const pageRoute = classifyPageRoute(window.location.pathname)
 const guide = getGuideKey(window.location.pathname)
-const queryMap = pageRoute.kind === 'book' && new URLSearchParams(window.location.search).has('book')
+const queryMap = (pageRoute.kind === 'book' || pageRoute.kind === 'location') && new URLSearchParams(window.location.search).has('book')
 
 trackPageContext(pageRoute)
 

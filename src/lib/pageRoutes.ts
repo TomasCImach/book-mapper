@@ -3,7 +3,7 @@ import { getGuideKey } from './guideRoutes'
 export type PageRoute =
   | { kind: 'home' }
   | { kind: 'trending' }
-  | { kind: 'guide'; bookId: string; guide: 'express' | 'filming' }
+  | { kind: 'guide'; bookId: string; guide: 'express' | 'filming' | 'hbo' }
   | { kind: 'book'; bookId: string }
   | { kind: 'book-route'; bookId: string }
   | { kind: 'chapter'; bookId: string; chapter: number }
@@ -34,7 +34,7 @@ export function classifyPageRoute(pathname = window.location.pathname): PageRout
 
   const guide = getGuideKey(pathname)
   if (guide === 'trending') return { kind: 'trending' }
-  if (guide === 'express' || guide === 'filming') {
+  if (guide === 'express' || guide === 'filming' || guide === 'hbo') {
     return { kind: 'guide', guide, bookId: parts[1] }
   }
 

@@ -10,6 +10,10 @@ const titles: Record<GuideKey, string> = {
   trending: 'Trending Now | Book Maps and Filming Locations | Mapped Fiction',
   potter: 'Harry Potter Map | Philosopher’s Stone Chapter by Chapter',
   express: 'Hogwarts Express Route Map | King’s Cross to Hogsmeade',
+  hbo: 'Harry Potter HBO Filming Locations Map | Episodes 1 and 2',
+  privet: 'Where Was Privet Drive Filmed? Little Whinging on the Map',
+  hogsmeade: 'Where Is Hogsmeade Station? Film, HBO and Book Map',
+  hut: 'Harry Potter’s Hut on the Rock | Tévennec Lighthouse Map',
   austen: 'Pride and Prejudice Map | Longbourn to Pemberley and Other Distances',
   filming: 'Pride and Prejudice 2026 Filming Locations Map | Netflix and the Novel',
 }
@@ -29,9 +33,11 @@ export function guidePages(origin: string) {
       ? story.entries.map(({ question, id }) => ({ name: question, url: url + '#' + id }))
       : [...trending.features, ...trending.readers].map((item) => ({ name: item.title, url: origin + item.href }))
     const crumbs = [{ name: 'Home', url: origin + '/' }]
-    if (story) {
+    if (route.startsWith('/locations/')) {
+      crumbs.push({ name: 'Locations', url: origin + '/locations/' })
+    } else if (story) {
       crumbs.push({ name: 'Titles', url: origin + '/titles/' })
-      if (page === 'express' || page === 'filming') {
+      if (page === 'express' || page === 'filming' || page === 'hbo') {
         crumbs.push({ name: story.book.title, url: origin + '/titles/' + story.book.id + '/' })
       }
     }
@@ -49,7 +55,9 @@ export function guidePages(origin: string) {
           '@type': story ? 'WebPage' : 'CollectionPage',
           name: title, description, url,
           image: origin + image,
-          ...(story ? { about: {
+          ...(page === 'hbo' ? { about: {
+            '@type': 'TVSeries', name: 'Harry Potter and the Philosopher’s Stone',
+          } } : story ? { about: {
             '@type': 'Book', name: story.book.title,
             author: { '@type': 'Person', name: story.book.author },
           } } : { dateModified: trending.edition }),

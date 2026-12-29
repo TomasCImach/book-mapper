@@ -1,3 +1,4 @@
+import { potterPlaces, jacobite, type MapSite, type RailPoint } from './potterPlaces'
 import potter from '../data/books/harry-potter-and-the-philosophers-stone.json'
 import austen from '../data/books/pride-and-prejudice.json'
 import type { BookMapData, BookPath, Position, Waypoint } from '../data/journey'
@@ -22,6 +23,8 @@ export type Entry = {
   chapter: number
   sources?: Source[]
   estate?: Estate
+  site?: MapSite
+  rail?: RailPoint[]
 }
 
 export type Story = {
@@ -112,7 +115,7 @@ function formatBoth(km: number, prose = false) {
   return prose ? `${miles} miles (${round(km)} km)` : `${miles} mi · ${round(km)} km`
 }
 
-function distance(book: BookMapData, id: string, prose = false) {
+export function distance(book: BookMapData, id: string, prose = false) {
   const path = segment(book, id)
   return formatBoth(path.distanceKm ?? pathLengthKm(positions(book, path)), prose)
 }
@@ -171,6 +174,7 @@ const expressEntries: Entry[] = [
     answer: 'The train leaves Platform 9¾ at 11 am on 1 September and reaches Hogsmeade after dark. The journey takes the rest of the day. Chapter 6 gives no precise arrival time.',
     paths: ['hogwarts-express'], chapter: 6, sources: [sources.time, sources.station],
   },
+  jacobite,
   {
     id: 'platform', label: 'Platform 9¾', detail: 'London',
     question: 'Which station does the Hogwarts Express leave from?',
@@ -277,6 +281,7 @@ const filmEntries: Entry[] = [
 ]
 
 export const stories: Record<StoryKey, Story> = {
+  ...potterPlaces,
   potter: {
     book: harry, title: 'Harry Potter and the Philosopher’s Stone',
     eyebrow: 'J. K. Rowling  /  Book one', index: 'The journey in order',
@@ -286,7 +291,7 @@ export const stories: Record<StoryKey, Story> = {
   express: {
     book: harry, title: 'Hogwarts Express route map',
     eyebrow: 'Harry Potter  /  Chapter six', index: 'The journey by train',
-    description: 'Follow the Hogwarts Express from Platform 9¾ at King’s Cross to Hogsmeade, then cross the lake to Hogwarts. Explore timing, mileage and film locations.',
+    description: 'Map the Hogwarts Express from King’s Cross to Hogsmeade and the real Jacobite train from Fort William over Glenfinnan Viaduct to Mallaig in Scotland.',
     entries: expressEntries,
   },
   austen: {

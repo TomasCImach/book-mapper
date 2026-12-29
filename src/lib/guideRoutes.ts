@@ -15,6 +15,7 @@ export function guidesForBook(id: string) {
   if (id === potterId) return [
     { href: guidePaths.potter, label: 'Book map' },
     { href: guidePaths.express, label: 'Hogwarts Express' },
+    { href: guidePaths.hbo, label: 'HBO locations' },
   ]
   if (id === austenId) return [
     { href: guidePaths.austen, label: 'Distances' },

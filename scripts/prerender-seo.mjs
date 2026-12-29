@@ -29,7 +29,7 @@ const pages = [
     ...model.book.chapters.map((chapter) => chapterPage(model, chapter.number)),
   ]),
   ...authorPages(models),
-  ...locationPages(models),
+  ...locationPages(models).filter((page) => !guides.some((guide) => guide.route === page.route)),
 ]
 
 for (const page of pages) {
@@ -849,7 +849,7 @@ function siteNav() {
 function trendingLinks() {
   return `<section class="seo-featured" data-analytics-location="catalog_trending">
     <h2><a href="/trending/" data-analytics-event="trending_opened">Trending Now</a></h2>
-    <p>${guides.filter((guide) => guide.route !== '/trending/')
+    <p>${guides.filter((guide) => guide.route.startsWith('/titles/'))
       .map((guide) => `<a href="${guide.route}">${escapeHtml(guide.title.split(' | ')[0])}</a>`)
       .join(' · ')}</p>
   </section>`

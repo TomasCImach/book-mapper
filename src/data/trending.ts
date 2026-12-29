@@ -2,13 +2,13 @@ import paths from './guidePaths.json'
 
 // Curated edition. Keep the notice dated and link each release to its primary source.
 export const trending = {
-  edition: '2026-12-24',
+  edition: '2026-12-29',
   features: [
     {
       page: 'potter', title: 'Harry Potter', label: 'HBO · 25 December 2026',
-      copy: 'Which station takes you to Hogwarts? Follow the first book from Privet Drive to the Scottish Highlands, then take the train from Platform 9¾.',
+      copy: 'Where did HBO film the first two episodes? Find Godric’s Hollow in Devon and a lighthouse off Brittany, then compare the locations with the book.',
       href: paths.potter, secondary: 'Hogwarts Express', secondaryHref: paths.express,
-      source: 'schedule',
+      filmingHref: paths.hbo, source: 'schedule',
     },
     {
       page: 'austen', title: 'Pride and Prejudice', label: 'Netflix · 3 December 2026',

@@ -10,6 +10,11 @@ type Label = Point & { text: string; tx: number; ty: number; anchor: 'start' | '
 type Frame = { left: number; top: number; right: number; bottom: number }
 type Mark = { id: string; name: string; position: Position }
 
+const filmingTowns = [
+  ['Brest', 48.39, -4.49], ['Quimper', 48, -4.1], ['Saint-Malo', 48.65, -2.02],
+  ['Plymouth', 50.376, -4.143], ['Inverness', 57.477, -4.225],
+] as const
+
 const towns = [
   ['Edinburgh', 55.95, -3.19], ['Glasgow', 55.86, -4.25], ['Newcastle', 54.97, -1.61],
   ['York', 53.96, -1.08], ['Liverpool', 53.408, -2.99], ['Leeds', 53.8, -1.55],
@@ -61,11 +66,12 @@ export function buildChart(key: StoryKey, entry: Entry, novel: boolean, zoom = 1
   const { book, entries } = stories[key]
   const paths = entry.paths.map((id) => segment(book, id))
   const lines = paths.map((path) => positions(book, path))
-  const houses: Mark[] = entries.flatMap(({ id, estate }) => {
+  const markers: Mark[] = entries.flatMap(({ id, estate, site }) => {
+    if (site) return [{ ...(novel && site.setting ? site.setting : site), id }]
     if (!estate) return []
     return [novel ? waypoint(book, id) : { ...estate, id }]
   })
-  const sites = key === 'filming' ? houses.map((house) => house.position) : lines.flat()
+  const sites = entry.rail ?? (markers.length ? markers.map((house) => house.position) : lines.flat())
   const view = fit(sites, zoom, shift)
   const labels: Label[] = []
   const taken: Frame[] = [
@@ -83,7 +89,11 @@ export function buildChart(key: StoryKey, entry: Entry, novel: boolean, zoom = 1
     const london = entry.id === 'first-year' && mark.id === 'kings-cross'
     const home = entry.id === 'first-year' && mark.id === 'privet-drive'
     const preferRight = london || home || x < width / 2
+    const crowded = key === 'hbo' && !novel && ['privet-drive', 'kings-cross', 'hogsmeade-station'].includes(mark.id)
     const offsets = strong || landmark ? [0, -42, 42, -84, 84, -126, 126] : [0, 23, -23]
+    if (crowded) offsets.unshift(mark.id === 'privet-drive' ? -44 : mark.id === 'hogsmeade-station' ? 44 : 0)
+    if (entry.rail && mark.name === 'Glenfinnan Viaduct') offsets.unshift(58)
+    if (entry.rail && mark.name === 'Arisaig') offsets.unshift(-42)
     for (const offset of london ? [-28, -84, 0] : offsets) {
       for (const right of [preferRight, !preferRight]) {
         const tx = x + (right ? 1 : -1) * (strong || landmark ? 26 : 10)
@@ -101,8 +111,12 @@ export function buildChart(key: StoryKey, entry: Entry, novel: boolean, zoom = 1
 
   const first = paths[0]
   const last = paths.at(-1)
-  if (key === 'filming') {
-    for (const house of houses) label(house, house.id === entry.id, house.id)
+  if (entry.rail) {
+    for (const point of entry.rail) {
+      if (point.name) label({ id: point.name, name: point.name, position: point }, point.name !== 'Arisaig', undefined, true)
+    }
+  } else if (markers.length) {
+    for (const marker of markers) label(marker, marker.id === entry.id, marker.id)
   } else if (first && last) {
     if (entry.id === 'first-year') {
       for (const [id, target] of [
@@ -125,13 +139,16 @@ export function buildChart(key: StoryKey, entry: Entry, novel: boolean, zoom = 1
     }
   }
   const stopCount = labels.length
-  for (const [name, lat, lon] of towns) {
+  const context = entry.site ? [...filmingTowns, ...towns] : towns
+  for (const [name, lat, lon] of context) {
     if (labels.length - stopCount >= 8) break
     label({ id: name, name, position: { lat, lon } })
   }
   return {
-    ...view, labels, stopCount, lines: paths.map((path, i) => ({
-      id: path.id, medium: path.medium, points: view.line(lines[i]),
-    })),
+    ...view, labels, stopCount, lines: entry.rail
+      ? [{ id: entry.id, medium: 'express', points: view.line(entry.rail) }]
+      : paths.map((path, i) => ({
+        id: path.id, medium: path.medium, points: view.line(lines[i]),
+      })),
   }
 }

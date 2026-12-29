@@ -2,7 +2,7 @@ import { useId } from 'react'
 import type { StoryKey } from '../lib/guideRoutes'
 import base from './britain.json'
 import { buildChart, height, width } from './chart'
-import type { Entry } from './guideData'
+import { stories, type Entry } from './guideData'
 
 type ChartProps = {
   page: StoryKey
@@ -16,12 +16,15 @@ type ChartProps = {
 export function RegionalChart({ page, entry, novel = false, zoom, shift, onSelect }: ChartProps) {
   const view = buildChart(page, entry, novel, zoom, shift)
   const id = useId().replace(/[^a-zA-Z0-9]/g, '')
-  const isPotter = page === 'potter' || page === 'express'
+  const isPotter = page !== 'filming' && page !== 'austen'
   const isLake = entry.id === 'arrival' || entry.id === 'hogwarts'
   const ink = isPotter ? '#a53623' : '#076654'
   const paper = '#f5ebd2'
   const sea = '#b9d3d3'
-  const title = page === 'filming'
+  const title = page === 'hbo'
+    ? (novel ? 'Harry Potter story settings' : 'Harry Potter HBO filming locations')
+    : entry.site ? stories[page].title
+    : page === 'filming'
     ? `${novel ? 'Fictional estates' : 'Netflix locations'} in England`
     : `${entry.label} · illustrated route`
   return (

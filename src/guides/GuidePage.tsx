@@ -3,8 +3,8 @@ import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, Compass, Map, 
 import paths from '../data/guidePaths.json'
 import { trending } from '../data/trending'
 import { trackEvent } from '../lib/analytics'
-import type { GuideKey, StoryKey } from '../lib/guideRoutes'
-import { chapterSource, sources, stories, type Entry, type Source } from './guideData'
+import { guidesForBook, type GuideKey, type StoryKey } from '../lib/guideRoutes'
+import { chapterSource, distance, sources, stories, waypoint, type Entry, type Source } from './guideData'
 import { GuideMap } from './GuideMap'
 import { RegionalChart } from './RegionalChart'
 
@@ -44,6 +44,9 @@ function TrendingNow({ staticMaps }: { staticMaps: boolean }) {
                 <a className="atlas-cta" href={feature.href} data-analytics-event="trending_map_clicked">
                   <Map size={16} /> Open map
                 </a>
+                {'filmingHref' in feature && (
+                  <a href={feature.filmingHref} data-analytics-event="trending_map_clicked">HBO filming map <ArrowRight size={15} /></a>
+                )}
                 <a href={feature.secondaryHref} data-analytics-event="trending_map_clicked">{feature.secondary} <ArrowRight size={15} /></a>
               </div>
               <div className="atlas-citations"><Reference source={sources[feature.source]} /></div>
@@ -78,7 +81,8 @@ function StoryGuide({ page }: { page: StoryKey }) {
   const hash = useSyncExternalStore(watchHash, () => window.location.hash.slice(1), () => '')
   const current = entries.find((entry) => entry.id === hash) ?? entries[0]
   const [novel, setNovel] = useState(false)
-  const potter = page === 'potter' || page === 'express'
+  const potter = page !== 'austen' && page !== 'filming'
+  const location = paths[page].startsWith('/locations/')
   const chapterLink = `/titles/${book.id}/chapter-${current.chapter}/`
   const viewTracked = useRef(false)
 
@@ -87,13 +91,13 @@ function StoryGuide({ page }: { page: StoryKey }) {
     viewTracked.current = true
     const initial = entries.find((entry) => entry.id === window.location.hash.slice(1))
     trackEvent('map_viewed', {
-      route_kind: page === 'austen' || page === 'potter' ? 'book' : 'guide',
+      route_kind: location ? 'location' : page === 'austen' || page === 'potter' ? 'book' : 'guide',
       book_id: book.id,
       guide: page,
       entry_id: (initial ?? entries[0]).id,
       has_deep_link: Boolean(initial),
     })
-  }, [book.id, entries, page])
+  }, [book.id, entries, location, page])
 
   function select(id: string) {
     if (current.id !== id) {
@@ -113,12 +117,10 @@ function StoryGuide({ page }: { page: StoryKey }) {
           <p className="atlas-kicker">{eyebrow}</p>
           <h1>{title}</h1>
           <nav aria-label="Related guides" className="guide-tabs">
-            <a href={potter ? paths.potter : paths.austen} data-analytics-event="guide_opened" aria-current={page === 'potter' || page === 'austen' ? 'page' : undefined}>
-              {potter ? 'Book map' : 'Distances'}
-            </a>
-            <a href={potter ? paths.express : paths.filming} data-analytics-event="guide_opened" aria-current={page === 'express' || page === 'filming' ? 'page' : undefined}>
-              {potter ? 'Hogwarts Express' : 'Filming locations'}
-            </a>
+            {guidesForBook(book.id).map((guide) => (
+              <a key={guide.href} href={guide.href} data-analytics-event="guide_opened"
+                aria-current={guide.href === paths[page] ? 'page' : undefined}>{guide.label}</a>
+            ))}
           </nav>
         </header>
         <div className="guide-answers" aria-live="polite">
@@ -137,6 +139,11 @@ function StoryGuide({ page }: { page: StoryKey }) {
         <div className="guide-map">
           <GuideMap key={current.id} page={page} entry={current} select={select} novel={novel} setNovel={setNovel} />
           <div className="guide-map-links">
+            {current.site && !current.site.fictional && !novel && (
+              <a href={openMap(current.site.position)} target="_blank" rel="noreferrer">
+                {current.site.name} <ArrowUpRight size={14} />
+              </a>
+            )}
             <a href={chapterLink} data-analytics-event="guide_chapter_clicked"><BookOpen size={16} /> Chapter {current.chapter} map</a>
             <a href={`/titles/${book.id}/route/`} data-analytics-event="guide_explorer_clicked">
               <Map size={16} /> Full route <ArrowUpRight size={15} />
@@ -164,6 +171,7 @@ function StoryGuide({ page }: { page: StoryKey }) {
         </section>
       </div>
       <ReadingNotes page={page} />
+      {potter && <PotterLinks page={page} />}
       {page === 'austen' || page === 'potter' ? (
         <section className="atlas-extra">
           <details className="guide-chapters">
@@ -191,7 +199,98 @@ function StoryGuide({ page }: { page: StoryKey }) {
   )
 }
 
+function openMap({ lat, lon }: { lat: number; lon: number }) {
+  return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=12/${lat}/${lon}`
+}
+
+const filmingStops = [
+  { key: 'privet', label: 'Privet Drive', note: 'The house in Bracknell and the two towns behind HBO’s Little Whinging.' },
+  { key: 'hut', label: 'Hut on the Rock', note: 'How the crew brought a lighthouse off the French coast into a studio.' },
+  { key: 'hogsmeade', label: 'Hogsmeade Station', note: 'A railway in Yorkshire, a set in Berkshire and a lake in Scotland.' },
+] as const
+
+function PotterLinks({ page }: { page: StoryKey }) {
+  return (
+    <section className="atlas-extra">
+      <h2>Explore the filming locations</h2>
+      <div className="reader-picks">
+        {page !== 'hbo' && (
+          <a href={paths.hbo}>
+            <span className="atlas-kicker">HBO · Episodes 1 and 2</span>
+            <strong>Harry Potter filming map <ArrowRight size={17} /></strong>
+            <span>Compare the places on screen with their settings in the book.</span>
+          </a>
+        )}
+        {filmingStops.filter((stop) => stop.key !== page).map(({ key, label, note }) => (
+          <a key={key} href={paths[key]}>
+            <span className="atlas-kicker">Location guide</span>
+            <strong>{label} <ArrowRight size={17} /></strong>
+            <span>{note}</span>
+          </a>
+        ))}
+        {page !== 'express' && (
+          <a href={paths.express + '#scotland'}>
+            <span className="atlas-kicker">West Highland Line</span>
+            <strong>The real train in Scotland <ArrowRight size={17} /></strong>
+            <span>Trace the Jacobite from Fort William to the coast at Mallaig.</span>
+          </a>
+        )}
+      </div>
+    </section>
+  )
+}
+
 function ReadingNotes({ page }: { page: StoryKey }) {
+  if (page === 'hbo') {
+    return (
+      <section className="atlas-extra">
+        <h2>Where was the Harry Potter series filmed?</h2>
+        <p>The opening two episodes move between Devon, Hertfordshire, London and Berkshire, with aerial footage from Brittany. Choose a scene and switch to the book to see how far the setting moves. Each pin represents a place or filming area. Studio and park markers do not imply public access.</p>
+        <div className="guide-notes">
+          <article>
+            <h3>Episode 1 · The Dursleys</h3>
+            <p>Start in Lustleigh, then find the Dursleys’ street at Leavesden and follow the family out to sea. The crew used both a real island and a studio set for the storm.</p>
+          </article>
+          <article>
+            <h3>Episode 2 · Off to school</h3>
+            <p>Compare the London stations and follow the train to its screen destination. Windsor Great Park lies west of London, hundreds of miles south of the Highlands.</p>
+          </article>
+        </div>
+        <div className="atlas-citations">
+          <Reference source={{ label: 'HBO · two-episode premiere', url: 'https://press.wbd.com/us/media-release/hbo-original-series-harry-potter-and-philosophers-stone-debut-around-world-christmas' }} />
+          <Reference source={{ label: 'Episode guide', url: 'https://www.gamesradar.com/entertainment/fantasy-shows/48-differences-we-spotted-between-harry-potter-episodes-1-and-2-show-and-the-movie/' }} />
+        </div>
+      </section>
+    )
+  }
+  if (paths[page].startsWith('/locations/')) {
+    const { book } = stories[page]
+    const id = paths[page].split('/')[2]
+    const place = waypoint(book, id)
+    const routes = book.paths.filter((path) => path.start.waypointId === id || path.end.waypointId === id)
+    return (
+      <section className="atlas-extra">
+        <h2>{place.name} in the book</h2>
+        <p>{place.notes} These distances follow the illustrated book route. The coordinates
+          ({place.position.lat}°, {place.position.lon}°) mark an approximate story setting.</p>
+        <div className="guide-index location-routes">
+          <div>
+            {routes.map((route) => (
+              <a key={route.id} href={paths.potter + 'chapter-' + route.chapterStart + '/'}>
+                <span>Ch. {route.chapterStart}</span>
+                <span>{route.title}</span>
+                <span className="guide-index-detail">≈ {distance(book, route.id)}</span>
+                <ChevronRight size={16} />
+              </a>
+            ))}
+          </div>
+        </div>
+        <a className="atlas-link" href={paths[page] + '?book=' + book.id + '&chapter=' + place.chapter}>
+          View {place.name} on the 3D book map <ArrowRight size={16} />
+        </a>
+      </section>
+    )
+  }
   if (page === 'filming') {
     return (
       <section className="atlas-extra">
@@ -239,7 +338,8 @@ function ReadingNotes({ page }: { page: StoryKey }) {
           <Reference source={sources.viaduct} />
         </article>
       </div>
-      <p>The route above follows the novel. The <a href={sources.schedule.url}>HBO series</a> is a separate adaptation, and <a href={sources.attraction.url}>Universal Orlando’s Hogwarts Express</a> is a theme-park ride in Florida.</p>
+      <p>Choose <a href={paths.express + '#scotland'}>Real train · Scotland</a> to see the Jacobite’s route. The line shows the rail corridor with simplified bends. Check <a href="https://westcoastrailways.co.uk/jacobite/steam-train-trip">West Coast Railways</a> for operating dates. Goathland Station is on a separate railway in England.</p>
+      <p>The <a href={paths.hbo + '#hogsmeade-station'}>HBO series</a> used a set in Windsor Great Park, and <a href={sources.attraction.url}>Universal Orlando’s Hogwarts Express</a> is a theme-park ride in Florida.</p>
     </section>
   )
 }

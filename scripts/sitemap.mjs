@@ -99,7 +99,7 @@ export function getSitemapRoutes(books = readBooks()) {
     '/authors/',
     '/locations/',
     guides.trending,
-    ...[guides.express, guides.filming].filter((guide) =>
+    ...[guides.express, guides.filming, guides.hbo].filter((guide) =>
       books.some((book) => guide.startsWith(bookPath(book))),
     ),
     ...bookRoutes,
