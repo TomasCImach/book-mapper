@@ -7,6 +7,7 @@ import { guidesForBook } from '../lib/guideRoutes'
 import {
   availableBooks,
   getBookModel,
+  getFirstMappedChapter,
   getCurrentChapterSegments,
   getVisibleSegments,
   type BookModel,
@@ -24,6 +25,8 @@ import {
   getChapterRouteAnalysis,
   type ChapterRouteAnalysis,
 } from '../lib/routeAnalysis'
+import { getRouteViewportProfile } from '../lib/routeViewport'
+import { mapEngagement } from '../lib/mapEngagement'
 import { trackEvent } from '../lib/analytics'
 import { useMapStore } from '../store/mapStore'
 
@@ -42,7 +45,6 @@ export function MapControls() {
   const nextChapter = useMapStore((state) => state.nextChapter)
   const reset = useMapStore((state) => state.reset)
   const chapterSliderStartRef = useRef(selectedChapter)
-  const lastTrackedChapterRef = useRef('')
   const bookModel = useMemo(() => getBookModel(selectedBookId), [selectedBookId])
   const {
     book,
@@ -71,6 +73,10 @@ export function MapControls() {
     visibleSegments[visibleSegments.length - 1]
   const chapter = chapterByNumber[selectedChapter]
   const guides = guidesForBook(book.id)
+  const hasDepth = useMemo(() => !getRouteViewportProfile(bookModel).isLocal, [bookModel])
+  const atEnd = selectedChapter === chapters[chapters.length - 1].number
+  const startJourney = atEnd || selectedChapter === getFirstMappedChapter(bookModel)
+  const playLabel = isPlaying ? 'Pause' : startJourney ? 'Start journey' : 'Continue'
   const cumulativeDistance = getCumulativeDistanceKm(visibleSegments, waypointById)
   const currentDistance = currentSegments.reduce(
     (total, segment) => total + getSegmentDistanceKm(segment, waypointById),
@@ -82,12 +88,24 @@ export function MapControls() {
       return
     }
 
+    let confirmed = false
     const timer = window.setInterval(() => {
-      useMapStore.getState().nextChapter()
+      const state = useMapStore.getState()
+      if (!state.isPlaying || state.selectedBookId !== book.id) return
+      state.nextChapter()
+      const next = useMapStore.getState().selectedChapter
+      if (!confirmed && next > state.selectedChapter) {
+        confirmed = true
+        trackEvent('chapter_playback_started', {
+          book_id: book.id, book_title: book.title,
+          chapter_number: next, previous_chapter: state.selectedChapter, method: 'playback',
+        })
+        mapEngagement.interact('playback')
+      }
     }, 1400)
 
     return () => window.clearInterval(timer)
-  }, [isPlaying])
+  }, [book, isPlaying])
 
   function trackChapterSelection(
     method: string,
@@ -98,13 +116,7 @@ export function MapControls() {
       return
     }
 
-    const eventKey = `${book.id}:${method}:${previousChapterNumber}:${nextChapterNumber}`
-
-    if (lastTrackedChapterRef.current === eventKey) {
-      return
-    }
-
-    lastTrackedChapterRef.current = eventKey
+    mapEngagement.interact(method)
 
     trackEvent('chapter_selected', {
       book_id: book.id,
@@ -117,6 +129,8 @@ export function MapControls() {
   }
 
   function trackSegmentSelection(segment: RouteSegment, method: string) {
+    if (segment.id === selectedSegmentId) return
+    mapEngagement.interact(method)
     trackEvent('route_segment_selected', {
       book_id: book.id,
       book_title: book.title,
@@ -142,6 +156,7 @@ export function MapControls() {
     })
 
     setSelectedBookId(bookId)
+    mapEngagement.interact('book_selector')
   }
 
   function handlePreviousChapter() {
@@ -171,11 +186,12 @@ export function MapControls() {
 
     setIsPlaying(nextIsPlaying)
     trackEvent(
-      nextIsPlaying ? 'chapter_playback_started' : 'chapter_playback_paused',
+      nextIsPlaying ? 'chapter_playback_requested' : 'chapter_playback_paused',
       {
         book_id: book.id,
         book_title: book.title,
         chapter_number: selectedChapter,
+        method: nextIsPlaying && atEnd ? 'restart' : 'playback',
       },
     )
   }
@@ -190,12 +206,14 @@ export function MapControls() {
       chapterSliderStartRef.current,
       useMapStore.getState().selectedChapter,
     )
+    chapterSliderStartRef.current = useMapStore.getState().selectedChapter
   }
 
   function handleDepthToggle() {
     const nextDepthExaggerated = !depthExaggerated
 
     toggleDepthExaggeration()
+    mapEngagement.interact('depth')
     trackEvent('depth_mode_toggled', {
       book_id: book.id,
       book_title: book.title,
@@ -296,11 +314,12 @@ export function MapControls() {
         </div>
 
         <div className="transport-controls">
-          <IconButton label="Previous chapter" onClick={handlePreviousChapter}>
+          <IconButton label="Previous chapter" disabled={selectedChapter === chapters[0].number} onClick={handlePreviousChapter}>
             <SkipBack size={18} strokeWidth={2.1} />
           </IconButton>
           <IconButton
-            label={isPlaying ? 'Pause chapter playback' : 'Play chapter playback'}
+            label={playLabel}
+            disabled={atEnd && getFirstMappedChapter(bookModel) === selectedChapter}
             onClick={handlePlaybackToggle}
             prominent
           >
@@ -309,8 +328,9 @@ export function MapControls() {
             ) : (
               <Play size={18} strokeWidth={2.2} />
             )}
+            <span>{playLabel}</span>
           </IconButton>
-          <IconButton label="Next chapter" onClick={handleNextChapter}>
+          <IconButton label="Next chapter" disabled={atEnd} onClick={handleNextChapter}>
             <SkipForward size={18} strokeWidth={2.1} />
           </IconButton>
           <IconButton label="Reset map" onClick={handleReset}>
@@ -339,14 +359,16 @@ export function MapControls() {
           <Metric label="Segments" value={String(visibleSegments.length)} />
         </div>
 
-        <label className="depth-toggle">
-          <input
-            type="checkbox"
-            checked={depthExaggerated}
-            onChange={handleDepthToggle}
-          />
-          <span>Exaggerated depth</span>
-        </label>
+        {hasDepth && (
+          <label className="depth-toggle">
+            <input
+              type="checkbox"
+              checked={depthExaggerated}
+              onChange={handleDepthToggle}
+            />
+            <span>Exaggerated depth</span>
+          </label>
+        )}
       </section>
 
       <section className="chapter-facts-panel" aria-label="Chapter location facts">
@@ -407,11 +429,13 @@ function IconButton({
   label,
   children,
   prominent = false,
+  disabled = false,
   onClick,
 }: {
   label: string
   children: ReactNode
   prominent?: boolean
+  disabled?: boolean
   onClick: () => void
 }) {
   return (
@@ -419,6 +443,7 @@ function IconButton({
       type="button"
       className={prominent ? 'icon-button prominent' : 'icon-button'}
       aria-label={label}
+      disabled={disabled}
       title={label}
       onClick={onClick}
     >

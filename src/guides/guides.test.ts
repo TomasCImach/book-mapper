@@ -170,6 +170,9 @@ describe('literary guides', () => {
           expect(page.guideHtml).toContain(feature.href)
         }
       } else {
+        const target = page.guideHtml.match(/class="guide-shortcut" href="#([^"]+)"/)?.[1]
+        expect(stories[key].entries.slice(1).some((entry) => entry.id === target)).toBe(true)
+        expect(page.guideHtml.indexOf('class="guide-shortcut"')).toBeLessThan(page.guideHtml.indexOf('class="guide-map"'))
         for (const entry of stories[key].entries) {
           expect(page.guideHtml).toContain(entry.question)
           expect(page.guideHtml).toContain(chapterSource(stories[key].book, entry.chapter).url)

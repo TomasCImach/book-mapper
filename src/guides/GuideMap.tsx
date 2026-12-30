@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Maximize, Minus, Plus } from 'lucide-react'
 import type { StoryKey } from '../lib/guideRoutes'
+import { mapEngagement } from '../lib/mapEngagement'
 import { trackEvent } from '../lib/analytics'
 import { stories, type Entry } from './guideData'
 import { RegionalChart } from './RegionalChart'
@@ -24,19 +25,26 @@ export function GuideMap({ page, entry, select, novel, setNovel }: GuideMapProps
   const drag = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null)
   const moved = useRef(false)
 
-  function changeZoom(value: number) {
+  function changeZoom(value: number, method = 'guide_zoom') {
+    if (value !== zoom && method !== 'layer') mapEngagement.gesture('zoom', method)
     setZoom(value)
     setShift(value === 1 ? origin : { x: shift.x * value / zoom, y: shift.y * value / zoom })
   }
 
   function move(x: number, y: number) {
     const bound = (value: number) => Math.min(220 * zoom, Math.max(-220 * zoom, value))
-    setShift({ x: bound(x), y: bound(y) })
+    const next = { x: bound(x), y: bound(y) }
+    if ((!drag.current || moved.current) && (next.x !== shift.x || next.y !== shift.y)) {
+      mapEngagement.gesture('pan', drag.current ? 'guide_drag' : 'guide_keyboard')
+    }
+    setShift(next)
   }
 
   function showNovel(value: boolean) {
+    if (novel === value) return
     setNovel(value)
-    changeZoom(1)
+    changeZoom(1, 'layer')
+    mapEngagement.interact('guide_layer')
     trackEvent('map_layer_selected', { guide: page, layer: value ? 'novel' : 'filming' })
   }
 
@@ -102,7 +110,7 @@ export function GuideMap({ page, entry, select, novel, setNovel }: GuideMapProps
         <div className="guide-zoom" role="group" aria-label="Zoom controls" data-requires-js="">
           <button aria-label="Zoom in" disabled={zoom >= 4} onClick={() => changeZoom(zoom * 2)}><Plus size={17} /></button>
           <button aria-label="Zoom out" disabled={zoom === 1} onClick={() => changeZoom(zoom / 2)}><Minus size={17} /></button>
-          <button aria-label="Fit map" disabled={zoom === 1} onClick={() => changeZoom(1)}><Maximize size={16} /></button>
+          <button aria-label="Fit map" disabled={zoom === 1} onClick={() => changeZoom(1, 'guide_fit')}><Maximize size={16} /></button>
         </div>
       </div>
       <figcaption>

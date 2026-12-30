@@ -41,6 +41,7 @@ import {
   projectRoutePosition,
   type RouteViewportProfile,
 } from '../lib/routeViewport'
+import { mapEngagement } from '../lib/mapEngagement'
 import { trackEvent } from '../lib/analytics'
 import { useMapStore } from '../store/mapStore'
 
@@ -409,6 +410,7 @@ function GlobalBookMapScene({
             viewportProfile={viewportProfile}
           />
         </group>
+        <GlobeTracking />
         <SurfaceDragControls
           targetRef={globeRef}
           viewportProfile={viewportProfile}
@@ -437,6 +439,25 @@ function GlobalBookMapScene({
       <MapCameraControls />
     </section>
   )
+}
+
+// Mount inside Suspense so the globe texture and route are present before measuring.
+function GlobeTracking() {
+  const canvas = useThree((state) => state.gl.domElement)
+  useEffect(() => {
+    let stopWatching: (() => void) | undefined
+    const frame = requestAnimationFrame(() => {
+      stopWatching = mapEngagement.watch(canvas, 'globe')
+    })
+    const lost = () => mapEngagement.fail('webgl')
+    canvas.addEventListener('webglcontextlost', lost)
+    return () => {
+      cancelAnimationFrame(frame)
+      stopWatching?.()
+      canvas.removeEventListener('webglcontextlost', lost)
+    }
+  }, [canvas])
+  return null
 }
 
 function MapCameraControls() {
@@ -824,6 +845,9 @@ function SurfaceDragControls({
         return
       }
 
+      if (Math.abs(nextDistance - zoomOffset.length()) > 0.0001) {
+        mapEngagement.gesture('zoom', 'globe')
+      }
       zoomOffset.normalize().multiplyScalar(nextDistance)
       camera.position.copy(target).add(zoomOffset)
       camera.lookAt(target)
@@ -943,6 +967,7 @@ function SurfaceDragControls({
 
     function setFocusTarget(radius: number, direction: THREE.Vector3) {
       const nextRadius = clampFocusRadius(radius, direction)
+      if (Math.abs(nextRadius - getCurrentFocusRadius()) > 0.001) mapEngagement.gesture('pan', 'focus')
       focusRadius = nextRadius
       nextFocusTarget.copy(direction).normalize().multiplyScalar(nextRadius)
       setSurfacePivotZoomLimits()
@@ -1172,6 +1197,12 @@ function SurfaceDragControls({
         touchCurrentCenter.distanceTo(touchStartCenter) > 8
       ) {
         touchGestureMoved = true
+        if (Math.abs(distance - touchStartDistance) > 8 && nextDistance !== touchStartCameraDistance) {
+          mapEngagement.gesture('zoom', 'pinch')
+        }
+        if (Math.abs(angleDelta) > 0.08 || touchCurrentCenter.distanceTo(touchStartCenter) > 8) {
+          mapEngagement.gesture('rotate', 'touch')
+        }
       }
 
       claimEvent(event)
@@ -1322,6 +1353,7 @@ function SurfaceDragControls({
         const deltaY = (event.clientY - shiftDragStart.y) * 0.0055
 
         applyOrbitFromStart(deltaX, deltaY)
+        if (Math.hypot(deltaX, deltaY) > 0.025) mapEngagement.gesture('rotate', 'orbit')
         claimEvent(event)
         return
       }
@@ -1350,6 +1382,7 @@ function SurfaceDragControls({
       if (dragMode === 'spin') {
         const deltaX = (event.clientX - spinStart.x) * 0.007
         const deltaY = (event.clientY - spinStart.y) * 0.007
+        if (Math.hypot(deltaX, deltaY) > 0.035) mapEngagement.gesture('rotate', 'spin')
         const yaw = new THREE.Quaternion().setFromAxisAngle(spinUpAxis, -deltaX)
         const pitch = new THREE.Quaternion().setFromAxisAngle(
           spinRightAxis,
@@ -1370,6 +1403,9 @@ function SurfaceDragControls({
         return
       }
 
+      if (Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 5) {
+        mapEngagement.gesture('pan', 'globe_drag')
+      }
       deltaQuaternion.setFromUnitVectors(startDirection, currentDirection)
       targetRef.current.quaternion.copy(deltaQuaternion.multiply(initialQuaternion))
       claimEvent(event)
@@ -1451,6 +1487,9 @@ function SurfaceDragControls({
       const zoomStep = event.shiftKey ? 0.5 : 0.25
       const focusStep = event.shiftKey ? FOCUS_TARGET_KEY_STEP * 2 : FOCUS_TARGET_KEY_STEP
       const normalizedKey = event.key.toLowerCase()
+      if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'a', 'd', 'w', 's'].includes(normalizedKey)) {
+        mapEngagement.gesture('rotate', 'keyboard')
+      }
 
       if (event.key === 'ArrowLeft' || normalizedKey === 'a') {
         targetRef.current.rotateY(rotateStep)
@@ -1511,8 +1550,15 @@ function SurfaceDragControls({
       claimEvent(event)
     }
 
+    let wheelDistance = 0
+    function afterWheel() {
+      const after = camera.position.distanceTo(orbitControls?.target ?? origin)
+      if (Math.abs(after - wheelDistance) > 0.0001) mapEngagement.gesture('zoom', 'wheel')
+    }
     function handleWheel(event: WheelEvent) {
       if (!event.altKey && !event.shiftKey) {
+        // Compare before and after OrbitControls processes a user wheel event.
+        wheelDistance = camera.position.distanceTo(orbitControls?.target ?? origin)
         return
       }
 
@@ -1542,6 +1588,7 @@ function SurfaceDragControls({
         return
       }
 
+      if (command !== 'reset') mapEngagement.gesture('rotate', command)
       if (command === 'tilt-up') {
         orbitCameraBy(0, -0.18)
         return
@@ -1574,6 +1621,7 @@ function SurfaceDragControls({
     window.addEventListener(MAP_CAMERA_COMMAND_EVENT, handleCameraCommand)
     canvas.addEventListener('dblclick', handleDoubleClick, { capture: true })
     canvas.addEventListener('wheel', handleWheel, { capture: true, passive: false })
+    canvas.addEventListener('wheel', afterWheel, { passive: true })
     canvas.addEventListener('contextmenu', handleContextMenu)
 
     return () => {
@@ -1587,6 +1635,7 @@ function SurfaceDragControls({
       window.removeEventListener(MAP_CAMERA_COMMAND_EVENT, handleCameraCommand)
       canvas.removeEventListener('dblclick', handleDoubleClick, { capture: true })
       canvas.removeEventListener('wheel', handleWheel, { capture: true })
+      canvas.removeEventListener('wheel', afterWheel)
       canvas.removeEventListener('contextmenu', handleContextMenu)
     }
     }, [camera, controls, gl, targetRef, viewportProfile])
@@ -1739,6 +1788,8 @@ function RouteLayer({
     visibleSegments[visibleSegments.length - 1]
 
   function handleSegmentSelect(segment: RouteSegment) {
+    if (useMapStore.getState().selectedSegmentId === segment.id) return
+    mapEngagement.interact('map_tube')
     setSelectedSegmentId(segment.id)
     trackEvent('route_segment_selected', {
       book_id: bookModel.book.id,

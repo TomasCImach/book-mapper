@@ -16,6 +16,7 @@ import {
   getLocalRouteMapData,
   type LocalRouteMapData,
 } from '../lib/localRouteMap'
+import { mapEngagement } from '../lib/mapEngagement'
 import { trackEvent } from '../lib/analytics'
 import { useMapStore } from '../store/mapStore'
 
@@ -361,7 +362,9 @@ export function LocalRouteMapScene() {
         return
       }
 
+      if (segment.id === useMapStore.getState().selectedSegmentId) return
       setSelectedSegmentId(segment.id)
+      mapEngagement.interact('local_map_line')
       trackRouteSelection(currentModel, segment)
     }
 
@@ -373,6 +376,19 @@ export function LocalRouteMapScene() {
       map.getCanvas().style.cursor = ''
     }
 
+    let stopWatching: (() => void) | undefined
+    function onRouteFrame() {
+      if (!map.isSourceLoaded(ROUTE_SOURCE_ID) || !map.isSourceLoaded(WAYPOINT_SOURCE_ID)) return
+      map.off('render', onRouteFrame)
+      stopWatching = mapEngagement.watch(map.getCanvas(), 'local')
+    }
+    map.on('zoom', (event) => {
+      if (event.originalEvent) mapEngagement.gesture('zoom', 'local')
+    })
+    map.on('drag', (event) => {
+      if (event.originalEvent) mapEngagement.gesture('pan', 'local')
+    })
+    map.on('webglcontextlost', () => mapEngagement.fail('webgl'))
     map.on('load', () => {
       const currentData = mapDataRef.current
 
@@ -384,6 +400,7 @@ export function LocalRouteMapScene() {
       addLocalMapLayers(map, currentData)
       updateLocalMapSources(map, currentData)
       fitLocalMapToData(map, currentData, true)
+      map.on('render', onRouteFrame)
       fitKeyRef.current = `${latestSnapshotRef.current.bookModel.book.id}:${latestSnapshotRef.current.selectedChapter}:${currentData.bounds?.join(',') ?? 'empty'}`
 
       for (const layerId of ROUTE_CLICK_LAYERS) {
@@ -394,10 +411,13 @@ export function LocalRouteMapScene() {
     })
 
     map.on('error', (event) => {
+      mapEngagement.fail(loadedRef.current ? 'map_source' : 'map_style')
       console.warn('Local map render error', event.error)
     })
 
     return () => {
+      stopWatching?.()
+      map.off('render', onRouteFrame)
       loadedRef.current = false
       mapRef.current = null
       map.remove()

@@ -20,6 +20,7 @@ import {
   formatSlope,
   getChapterRouteAnalysis,
 } from '../lib/routeAnalysis'
+import { mapEngagement } from '../lib/mapEngagement'
 import { getRouteAnalyticsProperties, trackEvent } from '../lib/analytics'
 import { useMapStore } from '../store/mapStore'
 
@@ -159,6 +160,8 @@ function ContextPanelBody({ route }: { route: PageRoute }) {
                     : 'appearance-button'
                 }
                 onClick={() => {
+                  if (model.book.id === selectedBookId && waypoint.chapter === selectedChapter) return
+                  mapEngagement.interact('location')
                   setSelectedBookId(model.book.id)
                   setSelectedChapter(waypoint.chapter)
                   trackEvent('location_appearance_selected', {

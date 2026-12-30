@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, Compass, Map, TrendingUp } from 'lucide-react'
 import paths from '../data/guidePaths.json'
 import { trending } from '../data/trending'
+import { mapEngagement } from '../lib/mapEngagement'
 import { trackEvent } from '../lib/analytics'
 import { guidesForBook, type GuideKey, type StoryKey } from '../lib/guideRoutes'
 import { chapterSource, distance, sources, stories, waypoint, type Entry, type Source } from './guideData'
@@ -76,6 +77,17 @@ function watchHash(callback: () => void) {
   return () => window.removeEventListener('hashchange', callback)
 }
 
+const shortcuts: Record<StoryKey, [string, string]> = {
+  austen: ['longbourn-netherfield', 'Compare Longbourn and Netherfield'],
+  express: ['scotland', 'See the real train in Scotland'],
+  potter: ['hogwarts-express', 'Follow the Hogwarts Express'],
+  filming: ['pemberley', 'Find the real Pemberley'],
+  hbo: ['privet-drive', 'Find Privet Drive on screen'],
+  privet: ['leavesden', 'See the HBO set at Leavesden'],
+  hogsmeade: ['windsor', 'Find the HBO station set'],
+  hut: ['crossing', 'Trace the crossing in the book'],
+}
+
 function StoryGuide({ page }: { page: StoryKey }) {
   const { book, title, eyebrow, entries, index } = stories[page]
   const hash = useSyncExternalStore(watchHash, () => window.location.hash.slice(1), () => '')
@@ -84,13 +96,15 @@ function StoryGuide({ page }: { page: StoryKey }) {
   const potter = page !== 'austen' && page !== 'filming'
   const location = paths[page].startsWith('/locations/')
   const chapterLink = `/titles/${book.id}/chapter-${current.chapter}/`
-  const viewTracked = useRef(false)
+  const chart = useRef<HTMLDivElement>(null)
+  const revealChart = useRef(false)
+  const [target, label] = current.id === shortcuts[page][0]
+    ? [entries[0].id, 'Show ' + entries[0].label]
+    : shortcuts[page]
 
   useEffect(() => {
-    if (viewTracked.current) return
-    viewTracked.current = true
     const initial = entries.find((entry) => entry.id === window.location.hash.slice(1))
-    trackEvent('map_viewed', {
+    mapEngagement.open({
       route_kind: location ? 'location' : page === 'austen' || page === 'potter' ? 'book' : 'guide',
       book_id: book.id,
       guide: page,
@@ -99,11 +113,33 @@ function StoryGuide({ page }: { page: StoryKey }) {
     })
   }, [book.id, entries, location, page])
 
-  function select(id: string) {
+  useEffect(() => {
+    const element = chart.current?.querySelector('.guide-chart')
+    if (!element) return
+    if (revealChart.current) {
+      revealChart.current = false
+      if (window.innerWidth < 820) {
+        document.querySelector('.guide-answers .current')?.scrollIntoView({ block: 'start' })
+        const rect = element.getBoundingClientRect()
+        // Keep the answer in view unless the chart would be mostly off screen.
+        if (rect.top + rect.height * 0.55 > window.innerHeight) {
+          element.scrollIntoView({ block: 'center' })
+        }
+      } else {
+        element.scrollIntoView({ block: 'nearest' })
+      }
+    }
+    return mapEngagement.watch(element, 'guide')
+  }, [current.id])
+
+  function select(id: string, shortcut = false) {
     if (current.id !== id) {
+      revealChart.current = shortcut
       window.location.hash = id
+      mapEngagement.interact(shortcut ? 'guide_action' : 'guide_entry')
       trackEvent('guide_entry_selected', { guide: page, book_id: book.id, entry_id: id })
     }
+    if (shortcut) return
     const anchor = document.querySelector('.guide-answers')
     if (anchor && (anchor.getBoundingClientRect().top < 0 || window.innerWidth < 820)) {
       anchor.scrollIntoView({ block: 'start' })
@@ -135,8 +171,17 @@ function StoryGuide({ page }: { page: StoryKey }) {
               </div>
             </article>
           ))}
+          <a className="guide-shortcut" href={'#' + target}
+            onClick={(event) => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+              event.preventDefault()
+              trackEvent('guide_action_clicked', { book_id: book.id, method: target, guide: page })
+              select(target, true)
+            }}>
+            <Map size={18} aria-hidden /> {label} <ArrowRight size={17} aria-hidden />
+          </a>
         </div>
-        <div className="guide-map">
+        <div className="guide-map" ref={chart}>
           <GuideMap key={current.id} page={page} entry={current} select={select} novel={novel} setNovel={setNovel} />
           <div className="guide-map-links">
             {current.site && !current.site.fictional && !novel && (

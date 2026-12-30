@@ -72,7 +72,21 @@ export const useMapStore = create<MapState>((set, get) => ({
     })
   },
   setSelectedSegmentId: (selectedSegmentId) => set({ selectedSegmentId }),
-  setIsPlaying: (isPlaying) => set({ isPlaying }),
+  setIsPlaying: (isPlaying) => {
+    const state = get()
+    const model = getBookModel(state.selectedBookId)
+    const lastChapter = model.chapters[model.chapters.length - 1].number
+    if (isPlaying && state.selectedChapter === lastChapter) {
+      const start = getFirstMappedChapter(model)
+      set({
+        selectedChapter: start,
+        selectedSegmentId: lastVisibleSegmentId(start, model.routeSegments),
+        isPlaying: start < lastChapter,
+      })
+      return
+    }
+    set({ isPlaying })
+  },
   toggleDepthExaggeration: () =>
     set((state) => ({ depthExaggerated: !state.depthExaggerated })),
   previousChapter: () => {
